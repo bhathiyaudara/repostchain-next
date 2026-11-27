@@ -3,6 +3,7 @@
 import { useState, useMemo, useRef, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { ArtistPageHeader } from '@/components/artist-page-header';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Send,
@@ -18,7 +19,7 @@ import {
   CheckCircle2,
   X,
 } from 'lucide-react';
-import { RepostChainMark, SoundCloudMark } from '@/components/public-layout';
+import { SoundCloudMark } from '@/components/public-layout';
 
 const ALLOWED_DOMAINS = [
   'youtube.com',
@@ -82,12 +83,12 @@ function renderMessageBody(text: string) {
         rel="noopener noreferrer"
         className={`inline-flex items-center gap-1 font-semibold underline underline-offset-2 break-all mx-1 ${
           isSoundCloud
-            ? 'text-white hover:text-white/90 bg-black/30 px-2 py-0.5 rounded'
+            ? 'text-[var(--sc-text)] hover:text-[var(--sc-text)] bg-black/30 px-2 py-0.5 rounded'
             : isSpotify
             ? 'text-[#1DB954] hover:underline'
             : isYouTube
             ? 'text-red-400 hover:underline'
-            : 'text-zinc-300 hover:text-white'
+            : 'text-[var(--sc-text-secondary)] hover:text-[var(--sc-text)]'
         }`}
       >
         <span>{rawUrl}</span>
@@ -261,88 +262,52 @@ function CollabChatContent() {
   };
 
   return (
-    <div className="sc-dash space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="sc-dash sc-page">
       {/* ========================================================= */}
       {/* 1. EDITORIAL HEADER & WELCOME STRIP */}
       {/* ========================================================= */}
-      <div className="relative rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-[1px] shadow-2xl">
-        <div className="rounded-[23px] bg-[#121212] p-6 sm:p-8 relative overflow-hidden">
-          {/* Subtle Ambient Radial Glow */}
-          <div
-            className="absolute -top-24 -right-24 w-80 h-80 bg-[#FF5500]/15 rounded-full blur-[100px] pointer-events-none"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div>
-              {/* Official Rounded Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 mb-3.5 backdrop-blur-sm">
-                <RepostChainMark className="w-3.5 h-3.5 drop-shadow-[0_0_6px_rgba(255,85,0,0.4)]" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-300">
-                  CREATOR COLLABORATION
-                </span>
-                <span className="w-1 h-1 rounded-full bg-white/20" />
-                <span className="text-[10px] font-mono text-[#FF5500] font-bold flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-                  LIVE NETWORK
-                </span>
-              </div>
-
-              {/* Bold All-Caps Display Headline */}
-              <h1 className="sc-display text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[0.95]">
-                COLLAB CHAT
-              </h1>
-              <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl font-normal leading-relaxed">
-                Connect directly with fellow SoundCloud artists for track feedback, repost swaps, and collaborative projects.
-              </p>
-            </div>
-
-            {/* Quick Action Navigation */}
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
+      <ArtistPageHeader eyebrow="CREATOR COLLABORATION" status="LIVE NETWORK" title={<>COLLAB <span>CHAT</span></>} description="Connect directly with fellow SoundCloud artists for track feedback, repost swaps, and collaborative projects.">
+        <Link
                 href="/user/members"
-                className="sc-pill-dark px-5 py-3 text-xs sm:text-sm font-bold border border-white/15 hover:border-white/40 transition-all flex items-center gap-2"
+                className="sc-button sc-button-secondary"
               >
                 <Users className="w-4 h-4 text-[#FF5500]" />
                 <span>Browse Artists</span>
               </Link>
 
-              <Link
+        <Link
                 href="/user/campaign-management/campaigns"
-                className="sc-pill-white px-6 py-3 text-xs sm:text-sm font-bold shadow-xl shadow-white/5 flex items-center gap-2"
+                className="sc-button sc-button-primary"
               >
                 <Radio className="w-4 h-4" />
                 <span>Campaign Feed</span>
               </Link>
-            </div>
-          </div>
-        </div>
-      </div>
+      </ArtistPageHeader>
 
       {/* ========================================================= */}
       {/* 2. MAIN COLLAB CHAT TWO-PANEL INTERFACE */}
       {/* ========================================================= */}
       {conversations.length === 0 && !isConvLoading ? (
-        <div className="relative rounded-3xl bg-gradient-to-b from-white/[0.12] to-white/[0.02] p-[1px] shadow-2xl">
-          <div className="rounded-[23px] bg-[#121212] flex flex-col items-center justify-center text-center px-6 py-20 sm:py-24 relative overflow-hidden">
+        <div className="relative rounded-[var(--sc-radius-panel)] sc-panel-frame">
+          <div className="rounded-[var(--sc-radius-panel)] bg-[var(--sc-panel)] flex flex-col items-center justify-center text-center px-6 py-20 sm:py-24 relative overflow-hidden">
             <div
               className="absolute -top-20 -right-20 w-72 h-72 bg-[#FF5500]/10 rounded-full blur-3xl pointer-events-none"
               aria-hidden="true"
             />
 
-            <div className="w-20 h-20 rounded-3xl bg-white/[0.03] border border-white/10 flex items-center justify-center mb-6 shadow-xl relative">
-              <div className="w-12 h-12 rounded-2xl bg-[#FF5500]/15 border border-[#FF5500]/30 flex items-center justify-center text-[#FF5500]">
+            <div className="w-20 h-20 rounded-[var(--sc-radius-panel)] bg-[var(--sc-subtle)] border border-[var(--sc-border)] flex items-center justify-center mb-6 shadow-xl relative">
+              <div className="w-12 h-12 rounded-[var(--sc-radius-card)] bg-[#FF5500]/15 border border-[#FF5500]/30 flex items-center justify-center text-[#FF5500]">
                 <MessageSquare className="w-6 h-6" />
               </div>
             </div>
 
-            <h2 className="sc-display text-2xl sm:text-3xl font-black text-white tracking-tight">
+            <h2 className="sc-display text-2xl sm:text-3xl font-black text-[var(--sc-text)] tracking-tight">
               NO ACTIVE CONVERSATIONS YET
             </h2>
-            <p className="text-zinc-400 text-sm max-w-md mx-auto mt-2 leading-relaxed">
+            <p className="text-[var(--sc-text-muted)] text-sm max-w-md mx-auto mt-2 leading-relaxed">
               Just chat for collaboration and music knowledge sharing — no external links. Only SoundCloud, Spotify, and YouTube links allowed.
             </p>
-            <p className="text-xs text-zinc-500 mt-2">
+            <p className="text-xs text-[var(--sc-text-muted)] mt-2">
               Visit an artist&apos;s profile or catalogue and hit &ldquo;Send Message&rdquo; to start one.
             </p>
 
@@ -358,33 +323,33 @@ function CollabChatContent() {
           </div>
         </div>
       ) : (
-        <div className="relative rounded-3xl bg-gradient-to-b from-white/[0.12] to-white/[0.02] p-[1px] shadow-2xl overflow-hidden">
-          <div className="rounded-[23px] bg-[#121212] flex flex-col md:flex-row h-[760px] max-h-[82vh] min-h-[580px] overflow-hidden">
+        <div className="relative rounded-[var(--sc-radius-panel)] sc-panel-frame overflow-hidden">
+          <div className="rounded-[var(--sc-radius-panel)] bg-[var(--sc-panel)] flex flex-col md:flex-row h-[760px] max-h-[82vh] min-h-[580px] overflow-hidden">
             {/* ---------------------------------------------------- */}
             {/* LEFT COLUMN: CONVERSATION LIST */}
             {/* ---------------------------------------------------- */}
-            <div className="w-full md:w-[340px] lg:w-[380px] border-b md:border-b-0 md:border-r border-white/[0.08] bg-[#151515] flex flex-col shrink-0">
+            <div className="w-full md:w-[340px] lg:w-[380px] border-b md:border-b-0 md:border-r border-[var(--sc-border)] bg-[var(--sc-subtle)] flex flex-col shrink-0">
               {/* Search & Header Strip */}
-              <div className="p-4 border-b border-white/[0.08] space-y-3">
+              <div className="p-4 border-b border-[var(--sc-border)] space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#FF5500]">
                       ARTIST THREADS
                     </span>
-                    <span className="px-2 py-0.5 rounded-full bg-white/[0.06] text-zinc-300 font-mono text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-[var(--sc-subtle)] text-[var(--sc-text-secondary)] font-mono text-[10px] font-bold">
                       {filteredConversations.length}
                     </span>
                   </div>
 
                   {/* Filter Pills */}
-                  <div className="flex items-center gap-1 p-0.5 rounded-lg bg-white/[0.04] border border-white/10 text-[11px]">
+                  <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-[11px]">
                     <button
                       type="button"
                       onClick={() => setFilterMode('all')}
-                      className={`px-2.5 py-1 rounded-md font-bold transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-md font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                         filterMode === 'all'
-                          ? 'bg-white text-black'
-                          : 'text-zinc-400 hover:text-white'
+                          ? 'bg-[var(--sc-contrast)] text-[var(--sc-on-contrast)]'
+                          : 'text-[var(--sc-text-muted)] hover:text-[var(--sc-text)]'
                       }`}
                     >
                       All
@@ -392,10 +357,10 @@ function CollabChatContent() {
                     <button
                       type="button"
                       onClick={() => setFilterMode('pinned')}
-                      className={`px-2 py-1 rounded-md font-bold transition-all flex items-center gap-1 cursor-pointer ${
+                      className={`px-2 py-1 rounded-md font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] flex items-center gap-1 cursor-pointer ${
                         filterMode === 'pinned'
-                          ? 'bg-[#FF5500] text-white'
-                          : 'text-zinc-400 hover:text-white'
+                          ? 'bg-[var(--sc-action)] text-white'
+                          : 'text-[var(--sc-text-muted)] hover:text-[var(--sc-text)]'
                       }`}
                     >
                       <Star className="w-3 h-3 fill-current" />
@@ -406,19 +371,19 @@ function CollabChatContent() {
 
                 {/* Search Input */}
                 <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <Search className="w-3.5 h-3.5 text-[var(--sc-text-muted)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search artist name..."
-                    className="w-full bg-white/[0.04] border border-white/10 focus:border-[#FF5500] rounded-xl pl-9 pr-3 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none transition-colors"
+                    className="sc-input w-full bg-[var(--sc-subtle)] border border-[var(--sc-border)] focus:border-[#FF5500] rounded-xl pl-9 pr-3 py-2 text-xs text-[var(--sc-text)] placeholder-zinc-500 focus:outline-none transition-colors"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery('')}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white text-xs cursor-pointer"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] text-xs cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                     </button>
@@ -447,10 +412,10 @@ function CollabChatContent() {
                           key={c.id}
                           type="button"
                           onClick={() => setSelectedConversationId(String(c.id))}
-                          className={`w-full text-left p-4 flex items-center gap-3 transition-all cursor-pointer group ${
+                          className={`w-full text-left p-4 flex items-center gap-3 transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer group ${
                             isSelected
-                              ? 'bg-white/[0.07] border-l-3 border-[#FF5500]'
-                              : 'hover:bg-white/[0.03]'
+                              ? 'bg-[var(--sc-subtle)] border-l-3 border-[#FF5500]'
+                              : 'hover:bg-[var(--sc-subtle)]'
                           }`}
                         >
                           {/* Avatar with Status Ring */}
@@ -458,13 +423,13 @@ function CollabChatContent() {
                             <img
                               src={partner?.avatar || '/default_img/avatar_2.jpg'}
                               alt={partnerName}
-                              className="w-11 h-11 rounded-full object-cover border border-white/10 group-hover:border-[#FF5500]/50 transition-colors"
+                              className="w-11 h-11 rounded-full object-cover border border-[var(--sc-border)] group-hover:border-[#FF5500]/50 transition-colors"
                               onError={(e) => {
                                 (e.currentTarget as HTMLImageElement).src = '/default_img/avatar_2.jpg';
                               }}
                             />
                             {c.pinned && (
-                              <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#FF5500] text-white flex items-center justify-center shadow">
+                              <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--sc-action)] text-white flex items-center justify-center shadow">
                                 <Star className="w-2.5 h-2.5 fill-current" />
                               </div>
                             )}
@@ -475,13 +440,13 @@ function CollabChatContent() {
                             <div className="flex items-center justify-between gap-1 mb-1">
                               <span
                                 className={`text-xs sm:text-sm font-bold truncate transition-colors ${
-                                  isSelected ? 'text-[#FF5500]' : 'text-white group-hover:text-zinc-200'
+                                  isSelected ? 'text-[#FF5500]' : 'text-[var(--sc-text)] group-hover:text-[var(--sc-text)]'
                                 }`}
                               >
                                 {partnerName}
                               </span>
                               {c.last_message_at && (
-                                <span className="font-mono text-[10px] text-zinc-500 shrink-0">
+                                <span className="font-mono text-[10px] text-[var(--sc-text-muted)] shrink-0">
                                   {new Date(c.last_message_at).toLocaleDateString([], {
                                     month: 'short',
                                     day: 'numeric',
@@ -490,7 +455,7 @@ function CollabChatContent() {
                               )}
                             </div>
 
-                            <p className="text-xs text-zinc-400 truncate group-hover:text-zinc-300">
+                            <p className="text-xs text-[var(--sc-text-muted)] truncate group-hover:text-[var(--sc-text-secondary)]">
                               {c.lastMessage || 'Say hi 👋'}
                             </p>
                           </div>
@@ -499,23 +464,23 @@ function CollabChatContent() {
                     }
                   )
                 ) : (
-                  <div className="p-8 text-center text-zinc-500 text-xs">
+                  <div className="p-8 text-center text-[var(--sc-text-muted)] text-xs">
                     {searchQuery ? 'No artist matching search' : 'No conversations in this filter'}
                   </div>
                 )}
               </div>
 
               {/* Bottom Quick Directory Helper */}
-              <div className="p-3 border-t border-white/[0.08] bg-white/[0.01]">
+              <div className="p-3 border-t border-[var(--sc-border)] bg-[var(--sc-subtle)]">
                 <Link
                   href="/user/members"
-                  className="w-full py-2 px-3 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 text-zinc-400 hover:text-white text-xs font-semibold flex items-center justify-between transition-colors"
+                  className="w-full py-2 px-3 rounded-xl bg-[var(--sc-subtle)] hover:bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] text-xs font-semibold flex items-center justify-between transition-colors"
                 >
                   <span className="flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5 text-[#FF5500]" />
                     <span>Find New Artists</span>
                   </span>
-                  <span className="text-[10px] font-mono text-zinc-500">Directory →</span>
+                  <span className="text-[10px] font-mono text-[var(--sc-text-muted)]">Directory →</span>
                 </Link>
               </div>
             </div>
@@ -523,11 +488,11 @@ function CollabChatContent() {
             {/* ---------------------------------------------------- */}
             {/* RIGHT COLUMN: ACTIVE CONVERSATION THREAD */}
             {/* ---------------------------------------------------- */}
-            <div className="flex-1 flex flex-col bg-[#121212] min-h-0">
+            <div className="flex-1 flex flex-col bg-[var(--sc-panel)] min-h-0">
               {activeConversation ? (
                 <>
                   {/* Thread Top Bar */}
-                  <div className="p-4 border-b border-white/[0.08] bg-[#141414] flex items-center justify-between gap-4 shrink-0">
+                  <div className="p-4 border-b border-[var(--sc-border)] bg-[var(--sc-subtle)] flex items-center justify-between gap-4 shrink-0">
                     <div className="flex items-center gap-3 min-w-0">
                       <img
                         src={activeConversation.partner?.avatar || '/default_img/avatar_2.jpg'}
@@ -539,7 +504,7 @@ function CollabChatContent() {
                       />
                       <div className="min-w-0">
                         <div className="flex items-center gap-2">
-                          <h2 className="text-sm sm:text-base font-bold text-white truncate">
+                          <h2 className="text-sm sm:text-base font-bold text-[var(--sc-text)] truncate">
                             {activeConversation.partner?.name || 'SoundCloud Artist'}
                           </h2>
                           <span className="inline-flex items-center gap-1 px-2 py-0.2 rounded-full bg-[#FF5500]/15 text-[#FF5500] text-[10px] font-black uppercase">
@@ -547,7 +512,7 @@ function CollabChatContent() {
                             ARTIST
                           </span>
                         </div>
-                        <p className="text-[11px] text-zinc-400 truncate">
+                        <p className="text-[11px] text-[var(--sc-text-muted)] truncate">
                           {activeConversation.partner?.followers_count
                             ? `${activeConversation.partner.followers_count.toLocaleString()} followers`
                             : 'Verified Collab Network Member'}
@@ -561,10 +526,10 @@ function CollabChatContent() {
                         type="button"
                         onClick={() => togglePinMutation.mutate()}
                         title={activeConversation.pinned ? 'Unpin conversation' : 'Pin conversation'}
-                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                        className={`w-9 h-9 rounded-full flex items-center justify-center transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                           activeConversation.pinned
                             ? 'bg-[#FF5500]/20 text-[#FF5500] border border-[#FF5500]/40'
-                            : 'bg-white/[0.04] hover:bg-white/[0.08] text-zinc-400 hover:text-white border border-white/10'
+                            : 'bg-[var(--sc-subtle)] hover:bg-[var(--sc-subtle)] text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] border border-[var(--sc-border)]'
                         }`}
                       >
                         <Star className={`w-4 h-4 ${activeConversation.pinned ? 'fill-current' : ''}`} />
@@ -572,21 +537,21 @@ function CollabChatContent() {
 
                       <Link
                         href="/user/members"
-                        className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300 text-xs font-semibold border border-white/10 transition-colors"
+                        className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[var(--sc-subtle)] hover:bg-[var(--sc-subtle)] text-[var(--sc-text-secondary)] text-xs font-semibold border border-[var(--sc-border)] transition-colors"
                       >
                         <span>Profile</span>
-                        <ExternalLink className="w-3 h-3 text-zinc-400" />
+                        <ExternalLink className="w-3 h-3 text-[var(--sc-text-muted)]" />
                       </Link>
                     </div>
                   </div>
 
                   {/* Thread Policy Banner Strip */}
-                  <div className="px-4 py-2 border-b border-white/[0.04] bg-[#FF5500]/5 flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+                  <div className="px-4 py-2 border-b border-[var(--sc-border)] bg-[#FF5500]/5 flex items-center justify-between gap-2 text-[11px] text-[var(--sc-text-muted)]">
                     <span className="flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-[var(--sc-action)]" />
                       <span>Allowed Links: <strong>SoundCloud</strong>, <strong>Spotify</strong>, and <strong>YouTube</strong> only.</span>
                     </span>
-                    <span className="font-mono text-[10px] text-zinc-500 hidden sm:inline">Anti-Spam Protected</span>
+                    <span className="font-mono text-[10px] text-[var(--sc-text-muted)] hidden sm:inline">Anti-Spam Protected</span>
                   </div>
 
                   {/* Messages Stream */}
@@ -625,17 +590,17 @@ function CollabChatContent() {
                                     type="button"
                                     onClick={() => deleteMessageMutation.mutate(m.id)}
                                     title="Delete message"
-                                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 rounded-lg text-zinc-500 hover:text-red-400 hover:bg-red-500/10 cursor-pointer shrink-0"
+                                    className="opacity-0 group-hover:opacity-100 transition-opacity p-1.5 rounded-lg text-[var(--sc-text-muted)] hover:text-red-400 hover:bg-red-500/10 cursor-pointer shrink-0"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
                                   </button>
                                 )}
 
                                 <div
-                                  className={`rounded-2xl px-4 py-3 shadow-md ${
+                                  className={`rounded-[var(--sc-radius-card)] px-4 py-3 shadow-md ${
                                     isMine
-                                      ? 'bg-gradient-to-r from-[#FF5500] to-[#FF6611] text-white rounded-br-xs shadow-[#FF5500]/15'
-                                      : 'bg-white/[0.05] border border-white/10 text-zinc-100 rounded-bl-xs'
+                                      ? 'sc-message-own rounded-br-xs'
+                                      : 'bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-[var(--sc-text)] rounded-bl-xs'
                                   }`}
                                 >
                                   <div className="text-sm leading-relaxed whitespace-pre-wrap break-words">
@@ -644,7 +609,7 @@ function CollabChatContent() {
 
                                   <div
                                     className={`text-[10px] font-mono mt-1.5 ${
-                                      isMine ? 'text-white/70 text-right' : 'text-zinc-500 text-left'
+                                      isMine ? 'text-white/80 text-right' : 'text-[var(--sc-text-muted)] text-left'
                                     }`}
                                   >
                                     {m.timestamp ||
@@ -663,13 +628,13 @@ function CollabChatContent() {
                       )
                     ) : (
                       <div className="h-full flex flex-col items-center justify-center text-center px-6 py-12">
-                        <div className="w-14 h-14 rounded-2xl bg-[#FF5500]/10 border border-[#FF5500]/30 flex items-center justify-center text-[#FF5500] mb-3">
+                        <div className="w-14 h-14 rounded-[var(--sc-radius-card)] bg-[#FF5500]/10 border border-[#FF5500]/30 flex items-center justify-center text-[#FF5500] mb-3">
                           <Sparkles className="w-6 h-6" />
                         </div>
-                        <h3 className="sc-display text-xl font-bold text-white mb-1">
+                        <h3 className="sc-display text-xl font-bold text-[var(--sc-text)] mb-1">
                           SAY HI TO {activeConversation.partner?.name?.toUpperCase() || 'THE ARTIST'}
                         </h3>
-                        <p className="text-xs text-zinc-400 max-w-sm mb-5 leading-relaxed">
+                        <p className="text-xs text-[var(--sc-text-muted)] max-w-sm mb-5 leading-relaxed">
                           Start the collaboration by sending a message or pasting a track link from SoundCloud, Spotify, or YouTube.
                         </p>
 
@@ -683,7 +648,7 @@ function CollabChatContent() {
                               key={prompt}
                               type="button"
                               onClick={() => handleQuickPrompt(prompt)}
-                              className="px-3 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs text-zinc-300 hover:text-white transition-all cursor-pointer"
+                              className="px-3 py-1.5 rounded-full bg-[var(--sc-subtle)] hover:bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-xs text-[var(--sc-text-secondary)] hover:text-[var(--sc-text)] transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer"
                             >
                               {prompt}
                             </button>
@@ -695,7 +660,7 @@ function CollabChatContent() {
                   </div>
 
                   {/* Input Box & Allowed Links Area */}
-                  <div className="p-4 border-t border-white/[0.08] bg-[#141414]">
+                  <div className="p-4 border-t border-[var(--sc-border)] bg-[var(--sc-subtle)]">
                     {errorMessage && (
                       <div className="p-3 rounded-xl bg-red-500/15 border border-red-500/30 text-red-400 text-xs font-semibold mb-3 flex items-center justify-between">
                         <div className="flex items-center gap-2">
@@ -705,7 +670,7 @@ function CollabChatContent() {
                         <button
                           type="button"
                           onClick={() => setErrorMessage(null)}
-                          className="text-red-400 hover:text-white cursor-pointer"
+                          className="text-red-400 hover:text-[var(--sc-text)] cursor-pointer"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -719,24 +684,24 @@ function CollabChatContent() {
                           value={newMessage}
                           onChange={(e) => setNewMessage(e.target.value)}
                           placeholder="Type a message or paste a SoundCloud / Spotify / YouTube link..."
-                          className="w-full bg-white/[0.04] border border-white/10 focus:border-[#FF5500] rounded-full px-5 py-3 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none transition-all pr-10"
+                          className="sc-input w-full bg-[var(--sc-subtle)] border border-[var(--sc-border)] focus:border-[#FF5500] rounded-full px-5 py-3 text-xs sm:text-sm text-[var(--sc-text)] placeholder-zinc-500 focus:outline-none transition-[background-color,border-color,color,box-shadow,transform,opacity] pr-10"
                         />
                       </div>
 
                       <button
                         type="submit"
                         disabled={!newMessage.trim() || sendMutation.isPending}
-                        className="w-11 h-11 rounded-full bg-[#FF5500] hover:bg-[#FF6611] text-white flex items-center justify-center shrink-0 shadow-lg shadow-[#FF5500]/25 transition-all duration-200 hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 cursor-pointer"
+                        className="w-11 h-11 rounded-full bg-[var(--sc-action)] hover:bg-[var(--sc-action-hover)] text-white flex items-center justify-center shrink-0 shadow-lg shadow-[#FF5500]/25 transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-200 hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 cursor-pointer"
                         aria-label="Send message"
                       >
                         <Send className="w-4 h-4" />
                       </button>
                     </form>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2 text-[11px] text-zinc-500">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mt-3 pt-2 text-[11px] text-[var(--sc-text-muted)]">
                       <div className="flex items-center gap-2">
                         <span>Permitted:</span>
-                        <span className="text-zinc-400 font-semibold flex items-center gap-1">
+                        <span className="text-[var(--sc-text-muted)] font-semibold flex items-center gap-1">
                           <SoundCloudMark className="w-3 h-3 text-[#FF5500]" /> SoundCloud
                         </span>
                         <span>•</span>
@@ -749,10 +714,10 @@ function CollabChatContent() {
                   </div>
                 </>
               ) : (
-                <div className="flex-1 flex flex-col items-center justify-center text-center p-8 text-zinc-500">
-                  <MessageSquare className="w-10 h-10 text-zinc-600 mb-2" />
-                  <p className="text-sm font-semibold text-zinc-400">Select a conversation to start chatting</p>
-                  <p className="text-xs text-zinc-600 mt-1">Choose an artist from the left list or search by name</p>
+                <div className="flex-1 flex flex-col items-center justify-center text-center p-8 text-[var(--sc-text-muted)]">
+                  <MessageSquare className="w-10 h-10 text-[var(--sc-text-muted)] mb-2" />
+                  <p className="text-sm font-semibold text-[var(--sc-text-muted)]">Select a conversation to start chatting</p>
+                  <p className="text-xs text-[var(--sc-text-muted)] mt-1">Choose an artist from the left list or search by name</p>
                 </div>
               )}
             </div>
@@ -767,9 +732,9 @@ export default function CollabChatPage() {
   return (
     <Suspense
       fallback={
-        <div className="space-y-6 animate-pulse max-w-7xl mx-auto p-4">
-          <div className="h-28 bg-white/[0.04] rounded-3xl" />
-          <div className="h-[600px] bg-white/[0.04] rounded-3xl" />
+        <div className="sc-dash sc-page animate-pulse p-4">
+          <div className="h-28 bg-[var(--sc-subtle)] rounded-[var(--sc-radius-panel)]" />
+          <div className="h-[600px] bg-[var(--sc-subtle)] rounded-[var(--sc-radius-panel)]" />
         </div>
       }
     >

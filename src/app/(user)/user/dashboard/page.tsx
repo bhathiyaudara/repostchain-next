@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
+import { ArtistPageHeader } from '@/components/artist-page-header';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Zap,
@@ -201,80 +202,47 @@ export default function UserDashboardPage() {
 
   if (isLoading) {
     return (
-      <div className="space-y-6 animate-pulse max-w-7xl mx-auto">
-        <div className="h-14 bg-white/[0.04] rounded-2xl w-1/3" />
+      <div className="sc-dash sc-page animate-pulse">
+        <div className="h-14 bg-[var(--sc-subtle)] rounded-[var(--sc-radius-card)] w-1/3" />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-36 bg-white/[0.04] rounded-2xl" />
+              <div key={i} className="h-36 bg-[var(--sc-subtle)] rounded-[var(--sc-radius-card)]" />
             ))}
           </div>
-          <div className="lg:col-span-1 h-36 bg-white/[0.04] rounded-2xl" />
+          <div className="lg:col-span-1 h-36 bg-[var(--sc-subtle)] rounded-[var(--sc-radius-card)]" />
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2 h-96 bg-white/[0.04] rounded-2xl" />
-          <div className="h-96 bg-white/[0.04] rounded-2xl" />
+          <div className="lg:col-span-2 h-96 bg-[var(--sc-subtle)] rounded-[var(--sc-radius-card)]" />
+          <div className="h-96 bg-[var(--sc-subtle)] rounded-[var(--sc-radius-card)]" />
         </div>
       </div>
     );
   }
 
   return (
-    <div className="sc-dash space-y-8 max-w-7xl mx-auto pb-12">
+    <div className="sc-dash sc-page">
       {/* ========================================================= */}
       {/* 1. EDITORIAL HEADER & WELCOME STRIP */}
       {/* ========================================================= */}
-      <div className="relative rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-[1px] shadow-2xl">
-        <div className="rounded-[23px] bg-[#121212] p-6 sm:p-8 relative overflow-hidden">
-          {/* Subtle Ambient Radial Glow */}
-          <div
-            className="absolute -top-24 -right-24 w-80 h-80 bg-[#FF5500]/15 rounded-full blur-[100px] pointer-events-none"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div>
-              {/* Official Rounded Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 mb-3.5 backdrop-blur-sm">
-                <RepostChainMark className="w-3.5 h-3.5 drop-shadow-[0_0_6px_rgba(255,85,0,0.4)]" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-300">
-                  CREATOR HUB
-                </span>
-                <span className="w-1 h-1 rounded-full bg-white/20" />
-                <span className="text-[10px] font-mono text-[#FF5500] font-bold">LIVE METRICS</span>
-              </div>
-
-              {/* Bold All-Caps Display Headline */}
-              <h1 className="sc-display text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[0.95]">
-                WELCOME BACK, <span className="text-[#FF5500]">{user.name?.toUpperCase()}</span>
-              </h1>
-              <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl font-normal leading-relaxed">
-                Welcome back! <span className="font-semibold text-white">{user.name}</span>. Here&apos;s an overview of your RepostChain activity.
-              </p>
-            </div>
-
-            {/* Quick Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
+      <ArtistPageHeader eyebrow="CREATOR HUB" status="LIVE METRICS" title={<>WELCOME BACK, <span>{user.name?.toUpperCase()}</span></>} description={<>Welcome back, {user.name}. Here&apos;s an overview of your RepostChain activity.</>}>
+        <Link
                 href="/user/campaign-management/campaigns"
-                className="sc-pill-dark px-5 py-3 text-xs sm:text-sm font-bold border border-white/15 hover:border-white/40 transition-all flex items-center gap-2"
+                className="sc-button sc-button-secondary"
               >
-                <span>💰</span>
+                <Coins className="w-4 h-4 text-[#FF5500]" />
                 <span>Earn Credits</span>
               </Link>
 
               <button
                 type="button"
                 onClick={handleStartCampaignClick}
-                className="sc-pill-white px-6 py-3 text-xs sm:text-sm font-bold shadow-xl shadow-white/5 cursor-pointer flex items-center gap-2"
+                className="sc-button sc-button-primary"
               >
                 <Plus className="w-4 h-4" />
                 <span>Start a new campaign</span>
               </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      </ArtistPageHeader>
 
       {/* ========================================================= */}
       {/* 2. STATS (WIDTH OF PERFORMANCE OVERVIEW) + FEATURED CAMPAIGN */}
@@ -283,10 +251,10 @@ export default function UserDashboardPage() {
         {/* Left: 3 KPI Cards taking the exact width of Performance Overview (2 Cols) */}
         <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {/* Card 1: Available Credits */}
-          <div className="relative rounded-2xl bg-gradient-to-b from-white/[0.12] to-white/[0.02] p-[1px] shadow-xl hover:-translate-y-1 transition-all duration-300 group">
-            <div className="rounded-[15px] bg-[#121212] p-5 flex flex-col justify-between h-full relative overflow-hidden">
+          <div className="relative rounded-[var(--sc-radius-card)] sc-panel-frame hover:-translate-y-1 transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 group">
+            <div className="rounded-[var(--sc-radius-card-inner)] bg-[var(--sc-panel)] p-5 flex flex-col justify-between h-full relative overflow-hidden">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--sc-text-muted)]">
                   AVAILABLE CREDITS
                 </span>
                 <div className="w-8 h-8 rounded-xl bg-[#FF5500]/15 border border-[#FF5500]/30 flex items-center justify-center text-[#FF5500]">
@@ -294,10 +262,10 @@ export default function UserDashboardPage() {
                 </div>
               </div>
               <div>
-                <div className="sc-display text-3xl sm:text-[38px] font-black text-white tracking-tight leading-none mb-2">
+                <div className="sc-display text-3xl sm:text-[38px] font-black text-[var(--sc-text)] tracking-tight leading-none mb-2">
                   {Number(kpis.availableCredits).toFixed(2)}
                 </div>
-                <div className="flex items-center justify-between text-xs pt-2 border-t border-white/[0.06]">
+                <div className="flex items-center justify-between text-xs pt-2 border-t border-[var(--sc-border)]">
                   <span
                     className={`inline-flex items-center gap-1 font-semibold text-[11px] ${
                       Number(kpis.creditsChangePercent) >= 0 ? 'text-[#10B981]' : 'text-red-400'
@@ -309,7 +277,7 @@ export default function UserDashboardPage() {
                   </span>
                   <Link
                     href="/user/billing"
-                    className="text-zinc-400 hover:text-white font-medium text-[11px] transition-colors"
+                    className="text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] font-medium text-[11px] transition-colors"
                   >
                     Add +
                   </Link>
@@ -319,10 +287,10 @@ export default function UserDashboardPage() {
           </div>
 
           {/* Card 2: Active Campaigns */}
-          <div className="relative rounded-2xl bg-gradient-to-b from-white/[0.12] to-white/[0.02] p-[1px] shadow-xl hover:-translate-y-1 transition-all duration-300 group">
-            <div className="rounded-[15px] bg-[#121212] p-5 flex flex-col justify-between h-full relative overflow-hidden">
+          <div className="relative rounded-[var(--sc-radius-card)] sc-panel-frame hover:-translate-y-1 transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 group">
+            <div className="rounded-[var(--sc-radius-card-inner)] bg-[var(--sc-panel)] p-5 flex flex-col justify-between h-full relative overflow-hidden">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--sc-text-muted)]">
                   ACTIVE CAMPAIGNS
                 </span>
                 <div className="w-8 h-8 rounded-xl bg-[#3B82F6]/15 border border-[#3B82F6]/30 flex items-center justify-center text-[#3B82F6]">
@@ -330,10 +298,10 @@ export default function UserDashboardPage() {
                 </div>
               </div>
               <div>
-                <div className="sc-display text-3xl sm:text-[38px] font-black text-white tracking-tight leading-none mb-2">
+                <div className="sc-display text-3xl sm:text-[38px] font-black text-[var(--sc-text)] tracking-tight leading-none mb-2">
                   {Number(kpis.activeCampaigns).toFixed(2)}
                 </div>
-                <div className="flex items-center justify-between text-xs pt-2 border-t border-white/[0.06]">
+                <div className="flex items-center justify-between text-xs pt-2 border-t border-[var(--sc-border)]">
                   <span
                     className={`inline-flex items-center gap-1 font-semibold text-[11px] ${
                       Number(kpis.campaignsChangePercent) >= 0 ? 'text-[#10B981]' : 'text-red-400'
@@ -345,7 +313,7 @@ export default function UserDashboardPage() {
                   </span>
                   <Link
                     href="/user/campaign-management/my-campaigns"
-                    className="text-[#FF5500] hover:text-white font-medium text-[11px] transition-colors"
+                    className="text-[#FF5500] hover:text-[var(--sc-text)] font-medium text-[11px] transition-colors"
                   >
                     Manage →
                   </Link>
@@ -355,10 +323,10 @@ export default function UserDashboardPage() {
           </div>
 
           {/* Card 3: Reposts Received */}
-          <div className="relative rounded-2xl bg-gradient-to-b from-white/[0.12] to-white/[0.02] p-[1px] shadow-xl hover:-translate-y-1 transition-all duration-300 group">
-            <div className="rounded-[15px] bg-[#121212] p-5 flex flex-col justify-between h-full relative overflow-hidden">
+          <div className="relative rounded-[var(--sc-radius-card)] sc-panel-frame hover:-translate-y-1 transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 group">
+            <div className="rounded-[var(--sc-radius-card-inner)] bg-[var(--sc-panel)] p-5 flex flex-col justify-between h-full relative overflow-hidden">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-400">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--sc-text-muted)]">
                   REPOSTS RECEIVED
                 </span>
                 <div className="w-8 h-8 rounded-xl bg-[#10B981]/15 border border-[#10B981]/30 flex items-center justify-center text-[#10B981]">
@@ -366,10 +334,10 @@ export default function UserDashboardPage() {
                 </div>
               </div>
               <div>
-                <div className="sc-display text-3xl sm:text-[38px] font-black text-white tracking-tight leading-none mb-2">
+                <div className="sc-display text-3xl sm:text-[38px] font-black text-[var(--sc-text)] tracking-tight leading-none mb-2">
                   {Number(kpis.repostsReceived).toFixed(2)}
                 </div>
-                <div className="flex items-center justify-between text-xs pt-2 border-t border-white/[0.06]">
+                <div className="flex items-center justify-between text-xs pt-2 border-t border-[var(--sc-border)]">
                   <span
                     className={`inline-flex items-center gap-1 font-semibold text-[11px] ${
                       Number(kpis.repostsChangePercent) >= 0 ? 'text-[#10B981]' : 'text-red-400'
@@ -381,7 +349,7 @@ export default function UserDashboardPage() {
                   </span>
                   <Link
                     href="/user/analytics"
-                    className="text-zinc-400 hover:text-white font-medium text-[11px] transition-colors"
+                    className="text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] font-medium text-[11px] transition-colors"
                   >
                     Stats →
                   </Link>
@@ -393,8 +361,8 @@ export default function UserDashboardPage() {
 
         {/* Right: Featured Campaign of the Day Card (1 Col) */}
         <div className="lg:col-span-1">
-          <div className="relative rounded-2xl bg-gradient-to-b from-[#FF5500]/30 via-white/[0.08] to-white/[0.02] p-[1px] shadow-xl h-full flex flex-col">
-            <div className="rounded-[15px] bg-[#121212] p-4 sm:p-5 flex flex-col justify-between h-full relative overflow-hidden group">
+          <div className="relative rounded-[var(--sc-radius-card)] bg-gradient-to-b from-[#FF5500]/30 via-white/[0.08] to-white/[0.02] p-[1px] shadow-xl h-full flex flex-col">
+            <div className="rounded-[var(--sc-radius-card-inner)] bg-[var(--sc-panel)] p-4 sm:p-5 flex flex-col justify-between h-full relative overflow-hidden group">
               {/* Subtle ambient accent glow */}
               <div
                 className="absolute -top-12 -right-12 w-32 h-32 bg-[#FF5500]/15 rounded-full blur-2xl pointer-events-none"
@@ -413,13 +381,13 @@ export default function UserDashboardPage() {
                   </span>
                 </div>
 
-                <h3 className="sc-display text-base font-black text-white tracking-tight">
+                <h3 className="sc-display text-base font-black text-[var(--sc-text)] tracking-tight">
                   Featured Campaign of the Day
                 </h3>
 
                 {/* Track Item Preview */}
-                <div className="flex items-center gap-3 mt-3 p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] hover:border-white/20 transition-all">
-                  <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-white/10 group-hover:border-[#FF5500]/40 transition-colors">
+                <div className="flex items-center gap-3 mt-3 p-2.5 rounded-xl bg-[var(--sc-subtle)] border border-[var(--sc-border)] hover:border-[var(--sc-border)] transition-[background-color,border-color,color,box-shadow,transform,opacity]">
+                  <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-[var(--sc-border)] group-hover:border-[#FF5500]/40 transition-colors">
                     <img
                       src={featuredCampaign.artwork_url || '/default_img/track_1.jpg'}
                       alt={featuredCampaign.title}
@@ -431,14 +399,14 @@ export default function UserDashboardPage() {
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <h4 className="text-xs sm:text-sm font-bold text-white truncate">
+                    <h4 className="text-xs sm:text-sm font-bold text-[var(--sc-text)] truncate">
                       {featuredCampaign.title}
                     </h4>
-                    <p className="text-[11px] text-zinc-400 truncate">
+                    <p className="text-[11px] text-[var(--sc-text-muted)] truncate">
                       By {featuredCampaign.artist_name || 'SoundCloud Artist'}
                     </p>
                     <div className="flex items-center gap-2 mt-1">
-                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-white/[0.06] text-zinc-300">
+                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[var(--sc-subtle)] text-[var(--sc-text-secondary)]">
                         {featuredCampaign.genre || 'Electronic'}
                       </span>
                       <span className="text-[10px] font-bold text-[#FF5500]">
@@ -450,7 +418,7 @@ export default function UserDashboardPage() {
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-white/[0.06] text-xs">
+              <div className="flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-[var(--sc-border)] text-xs">
                 <Link
                   href="/user/campaign-management/campaigns"
                   className="sc-pill-orange py-1.5 px-3 text-[11px] font-bold flex-1 text-center justify-center cursor-pointer inline-flex items-center gap-1.5"
@@ -460,7 +428,7 @@ export default function UserDashboardPage() {
                 </Link>
                 <Link
                   href="/user/plans"
-                  className="text-[11px] text-zinc-400 hover:text-white transition-colors font-medium shrink-0 px-2 py-1"
+                  className="text-[11px] text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] transition-colors font-medium shrink-0 px-2 py-1"
                 >
                   Get Featured?
                 </Link>
@@ -475,28 +443,28 @@ export default function UserDashboardPage() {
       {/* ========================================================= */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Section: Performance Overview Line Chart (2 Cols) */}
-        <div className="lg:col-span-2 relative rounded-2xl bg-gradient-to-b from-white/[0.12] to-white/[0.02] p-[1px] shadow-xl">
-          <div className="rounded-[15px] bg-[#121212] p-6 sm:p-7 flex flex-col justify-between h-full">
+        <div className="lg:col-span-2 relative rounded-[var(--sc-radius-card)] sc-panel-frame">
+          <div className="rounded-[var(--sc-radius-card-inner)] bg-[var(--sc-panel)] p-6 sm:p-7 flex flex-col justify-between h-full">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h2 className="sc-display text-2xl font-black text-white tracking-tight">
+                <h2 className="sc-display text-2xl font-black text-[var(--sc-text)] tracking-tight">
                   Performance Overview
                 </h2>
-                <p className="text-zinc-400 text-xs mt-1">
+                <p className="text-[var(--sc-text-muted)] text-xs mt-1">
                   Track the impact of your campaigns
                 </p>
               </div>
 
               <div className="flex items-center gap-3">
                 {/* Chart Metric Toggle */}
-                <div className="flex items-center gap-1.5 p-1 rounded-full bg-white/[0.04] border border-white/10 text-xs">
+                <div className="flex items-center gap-1.5 p-1 rounded-full bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-xs">
                   <button
                     type="button"
                     onClick={() => setActiveChartMetric('both')}
-                    className={`px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-full font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                       activeChartMetric === 'both'
-                        ? 'bg-white text-black'
-                        : 'text-zinc-400 hover:text-white'
+                        ? 'bg-[var(--sc-contrast)] text-[var(--sc-on-contrast)]'
+                        : 'text-[var(--sc-text-muted)] hover:text-[var(--sc-text)]'
                     }`}
                   >
                     All
@@ -504,10 +472,10 @@ export default function UserDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveChartMetric('followers')}
-                    className={`px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-full font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                       activeChartMetric === 'followers'
-                        ? 'bg-[#FF5500] text-white'
-                        : 'text-zinc-400 hover:text-white'
+                        ? 'bg-[var(--sc-action)] text-white'
+                        : 'text-[var(--sc-text-muted)] hover:text-[var(--sc-text)]'
                     }`}
                   >
                     Followers
@@ -515,10 +483,10 @@ export default function UserDashboardPage() {
                   <button
                     type="button"
                     onClick={() => setActiveChartMetric('reach')}
-                    className={`px-3 py-1 rounded-full font-bold transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-full font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                       activeChartMetric === 'reach'
                         ? 'bg-[#8B5CF6] text-white'
-                        : 'text-zinc-400 hover:text-white'
+                        : 'text-[var(--sc-text-muted)] hover:text-[var(--sc-text)]'
                     }`}
                   >
                     Repost Reach
@@ -526,7 +494,7 @@ export default function UserDashboardPage() {
                 </div>
                 <Link
                   href="/user/analytics"
-                  className="text-[#FF5500] hover:text-white text-xs font-bold transition-colors hidden sm:inline-flex items-center gap-1 shrink-0"
+                  className="text-[#FF5500] hover:text-[var(--sc-text)] text-xs font-bold transition-colors hidden sm:inline-flex items-center gap-1 shrink-0"
                 >
                   <span>View all</span>
                   <span>→</span>
@@ -568,7 +536,7 @@ export default function UserDashboardPage() {
                         x="20"
                         y={y + 3}
                         textAnchor="end"
-                        className="fill-zinc-600 text-[10px] font-mono"
+                        className="fill-[var(--sc-text-muted)] text-[10px] font-mono"
                       >
                         {val}
                       </text>
@@ -637,7 +605,7 @@ export default function UserDashboardPage() {
                       x={x}
                       y={chartPaths.height - 8}
                       textAnchor="middle"
-                      className="fill-zinc-500 font-mono text-[11px] uppercase tracking-wider"
+                      className="fill-[var(--sc-text-muted)] font-mono text-[11px] uppercase tracking-wider"
                     >
                       {lbl}
                     </text>
@@ -647,20 +615,20 @@ export default function UserDashboardPage() {
             </div>
 
             {/* Bottom Legend & Direct Link */}
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 mt-2 border-t border-white/[0.08] text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 mt-2 border-t border-[var(--sc-border)] text-xs">
               <div className="flex items-center gap-6">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#FF5500]" />
-                  <span className="text-zinc-300 font-medium">Followers</span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-[var(--sc-action)]" />
+                  <span className="text-[var(--sc-text-secondary)] font-medium">Followers</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#8B5CF6]" />
-                  <span className="text-zinc-300 font-medium">Repost Reach</span>
+                  <span className="text-[var(--sc-text-secondary)] font-medium">Repost Reach</span>
                 </div>
               </div>
               <Link
                 href="/user/analytics"
-                className="inline-flex items-center gap-1.5 text-zinc-400 hover:text-[#FF5500] font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 text-[var(--sc-text-muted)] hover:text-[#FF5500] font-bold transition-colors"
               >
                 <span>View all</span>
                 <span>→</span>
@@ -672,8 +640,8 @@ export default function UserDashboardPage() {
         {/* Right Section: SoundCloud Referral Program Card + Creator Referral Hub (1 Col) */}
         <div className="space-y-6">
           {/* Official SoundCloud Referral Program Card: One Free Month of Artist Pro */}
-          <div className="relative rounded-2xl bg-gradient-to-b from-white/[0.12] to-white/[0.02] p-[1px] shadow-xl">
-            <div className="rounded-[15px] bg-[#121212] p-6 sm:p-7 relative overflow-hidden">
+          <div className="relative rounded-[var(--sc-radius-card)] sc-panel-frame">
+            <div className="rounded-[var(--sc-radius-card-inner)] bg-[var(--sc-panel)] p-6 sm:p-7 relative overflow-hidden">
               {/* Subtle ambient accent glow */}
               <div
                 className="absolute -top-16 -right-16 w-48 h-48 bg-[#FF5500]/10 rounded-full blur-3xl pointer-events-none"
@@ -691,11 +659,11 @@ export default function UserDashboardPage() {
                   </span>
                 </div>
 
-                <h3 className="sc-display text-2xl font-black text-white tracking-tight leading-tight mt-1">
+                <h3 className="sc-display text-2xl font-black text-[var(--sc-text)] tracking-tight leading-tight mt-1">
                   One Free Month of Artist Pro
                 </h3>
 
-                <p className="text-zinc-400 text-xs sm:text-sm mt-2.5 leading-relaxed">
+                <p className="text-[var(--sc-text-muted)] text-xs sm:text-sm mt-2.5 leading-relaxed">
                   You&apos;ve been given a free month of our best plan for music creators! Enter your email below to get started. If you decide to purchase, the person who referred you will earn a reward.
                 </p>
 
@@ -705,14 +673,14 @@ export default function UserDashboardPage() {
                     href={SOUNDCLOUD_REFERRAL_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-[#FF5500] hover:bg-[#FF6611] text-white font-extrabold text-xs sm:text-sm tracking-tight transition-all duration-200 shadow-lg shadow-[#FF5500]/25 hover:scale-[1.01] cursor-pointer text-center"
+                    className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-4 rounded-full bg-[var(--sc-action)] hover:bg-[var(--sc-action-hover)] text-white font-extrabold text-xs sm:text-sm tracking-tight transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-200 shadow-lg shadow-[#FF5500]/25 hover:scale-[1.01] cursor-pointer text-center"
                   >
                     <span>Claim Free Month of Artist Pro</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
                 </div>
 
-                <p className="text-[11px] text-zinc-500 text-center mt-3">
+                <p className="text-[11px] text-[var(--sc-text-muted)] text-center mt-3">
                   Official SoundCloud referral offer • Free trial terms apply
                 </p>
               </div>
@@ -720,23 +688,23 @@ export default function UserDashboardPage() {
           </div>
 
           {/* Share your referral link (Exact Laravel Logic & Copy) */}
-          <div className="relative rounded-2xl bg-gradient-to-b from-white/[0.12] to-white/[0.02] p-[1px] shadow-xl">
-            <div className="rounded-[15px] bg-[#121212] p-5 sm:p-6">
-              <h3 className="sc-display text-lg font-bold text-white tracking-tight">
+          <div className="relative rounded-[var(--sc-radius-card)] sc-panel-frame">
+            <div className="rounded-[var(--sc-radius-card-inner)] bg-[var(--sc-panel)] p-5 sm:p-6">
+              <h3 className="sc-display text-lg font-bold text-[var(--sc-text)] tracking-tight">
                 Share your referral link
               </h3>
-              <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+              <p className="text-xs text-[var(--sc-text-muted)] mt-1 leading-relaxed">
                 Invite fellow artists to RepostChain &amp; earn {referral.referrerBonus || 10} credits for every sign up
               </p>
 
-              <div className="flex items-center gap-2 mt-4 rounded-xl bg-white/[0.04] border border-white/10 px-3.5 py-2.5">
-                <span className="flex-1 text-xs text-zinc-200 font-mono truncate select-all">
+              <div className="flex items-center gap-2 mt-4 rounded-xl bg-[var(--sc-subtle)] border border-[var(--sc-border)] px-3.5 py-2.5">
+                <span className="flex-1 text-xs text-[var(--sc-text)] font-mono truncate select-all">
                   {referral.link}
                 </span>
                 <button
                   type="button"
                   onClick={copyReferralLink}
-                  className="shrink-0 text-zinc-400 hover:text-[#FF5500] transition-colors p-1 cursor-pointer"
+                  className="shrink-0 text-[var(--sc-text-muted)] hover:text-[#FF5500] transition-colors p-1 cursor-pointer"
                   title="Copy referral link"
                 >
                   {copiedReferral ? (
@@ -747,13 +715,13 @@ export default function UserDashboardPage() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-between mt-4 pt-3 border-t border-white/[0.06] text-xs">
-                <div className="flex items-center gap-4 text-zinc-400">
+              <div className="flex items-center justify-between mt-4 pt-3 border-t border-[var(--sc-border)] text-xs">
+                <div className="flex items-center gap-4 text-[var(--sc-text-muted)]">
                   <span>
-                    <strong className="text-white font-bold">{referral.totalReferred}</strong> referred
+                    <strong className="text-[var(--sc-text)] font-bold">{referral.totalReferred}</strong> referred
                   </span>
                   <span>
-                    <strong className="text-white font-bold">{referral.totalCreditsEarned}</strong> credits earned
+                    <strong className="text-[var(--sc-text)] font-bold">{referral.totalCreditsEarned}</strong> credits earned
                   </span>
                 </div>
                 <button
@@ -784,21 +752,21 @@ export default function UserDashboardPage() {
       {/* ========================================================= */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         {/* Recent Tracks (2 Cols) */}
-        <div className="lg:col-span-2 relative rounded-2xl bg-gradient-to-b from-white/[0.12] to-white/[0.02] p-[1px] shadow-xl">
-          <div className="rounded-[15px] bg-[#121212] p-6 sm:p-7">
+        <div className="lg:col-span-2 relative rounded-[var(--sc-radius-card)] sc-panel-frame">
+          <div className="rounded-[var(--sc-radius-card-inner)] bg-[var(--sc-panel)] p-6 sm:p-7">
             <div className="flex items-center justify-between gap-4 mb-6">
               <div>
-                <h3 className="sc-display text-2xl font-black text-white tracking-tight">
+                <h3 className="sc-display text-2xl font-black text-[var(--sc-text)] tracking-tight">
                   Recent Tracks
                 </h3>
-                <p className="text-zinc-400 text-xs mt-1">
+                <p className="text-[var(--sc-text-muted)] text-xs mt-1">
                   Your latest submissions
                 </p>
               </div>
               {recentTracks.length > 0 && (
                 <Link
                   href="/user/my-account?tab=tracks"
-                  className="text-[#FF5500] hover:text-white text-xs font-bold transition-colors shrink-0 inline-flex items-center gap-1"
+                  className="text-[#FF5500] hover:text-[var(--sc-text)] text-xs font-bold transition-colors shrink-0 inline-flex items-center gap-1"
                 >
                   <span>View all</span>
                   <span>→</span>
@@ -820,20 +788,20 @@ export default function UserDashboardPage() {
                 }) => (
                   <div
                     key={track.id || track.urn}
-                    className="rounded-xl bg-white/[0.02] border border-white/[0.06] p-3 sm:p-4 hover:border-white/20 transition-all group"
+                    className="rounded-xl bg-[var(--sc-subtle)] border border-[var(--sc-border)] p-3 sm:p-4 hover:border-[var(--sc-border)] transition-[background-color,border-color,color,box-shadow,transform,opacity] group"
                   >
                     <SoundCloudPlayer track={track} visual={false} />
                   </div>
                 ))
               ) : (
-                <div className="text-center py-12 px-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                  <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-zinc-400">
+                <div className="text-center py-12 px-4 rounded-xl bg-[var(--sc-subtle)] border border-[var(--sc-border)]">
+                  <div className="w-14 h-14 mx-auto mb-4 rounded-[var(--sc-radius-card)] bg-[var(--sc-subtle)] border border-[var(--sc-border)] flex items-center justify-center text-[var(--sc-text-muted)]">
                     <Music className="w-7 h-7 text-[#FF5500]" />
                   </div>
-                  <h4 className="sc-display text-lg font-bold text-white mb-1">
+                  <h4 className="sc-display text-lg font-bold text-[var(--sc-text)] mb-1">
                     No upcoming campaigns scheduled
                   </h4>
-                  <p className="text-zinc-400 text-xs max-w-sm mx-auto mb-5">
+                  <p className="text-[var(--sc-text-muted)] text-xs max-w-sm mx-auto mb-5">
                     Submit a track to start a new campaign
                   </p>
                   <button
@@ -851,19 +819,19 @@ export default function UserDashboardPage() {
         </div>
 
         {/* Latest Repost Requests (1 Col) */}
-        <div className="relative rounded-2xl bg-gradient-to-b from-white/[0.12] to-white/[0.02] p-[1px] shadow-xl">
-          <div className="rounded-[15px] bg-[#121212] p-6 sm:p-7 flex flex-col justify-between h-full">
+        <div className="relative rounded-[var(--sc-radius-card)] sc-panel-frame">
+          <div className="rounded-[var(--sc-radius-card-inner)] bg-[var(--sc-panel)] p-6 sm:p-7 flex flex-col justify-between h-full">
             <div>
               <div className="flex items-center justify-between gap-2 mb-6">
                 <div>
-                  <h3 className="sc-display text-xl font-black text-white tracking-tight">
+                  <h3 className="sc-display text-xl font-black text-[var(--sc-text)] tracking-tight">
                     Latest Repost Requests
                   </h3>
                 </div>
                 {pendingRequests.length > 0 && (
                   <Link
                     href="/user/reposts-request"
-                    className="text-[#FF5500] hover:text-white text-xs font-bold transition-colors shrink-0 inline-flex items-center gap-1"
+                    className="text-[#FF5500] hover:text-[var(--sc-text)] text-xs font-bold transition-colors shrink-0 inline-flex items-center gap-1"
                   >
                     <span>View all</span>
                     <span>→</span>
@@ -885,16 +853,16 @@ export default function UserDashboardPage() {
                     ) => (
                       <div
                         key={req.id}
-                        className="rounded-xl bg-white/[0.03] border border-white/[0.08] p-4 hover:border-white/20 transition-all"
+                        className="rounded-xl bg-[var(--sc-subtle)] border border-[var(--sc-border)] p-4 hover:border-[var(--sc-border)] transition-[background-color,border-color,color,box-shadow,transform,opacity]"
                       >
-                        <div className="flex items-center justify-between text-xs mb-2.5 pb-2 border-b border-white/[0.06]">
+                        <div className="flex items-center justify-between text-xs mb-2.5 pb-2 border-b border-[var(--sc-border)]">
                           <div className="flex items-center gap-2 min-w-0">
                             <span className="text-[#FF5500] font-bold">#{idx + 1}</span>
-                            <span className="text-zinc-200 font-semibold truncate max-w-[150px]">
+                            <span className="text-[var(--sc-text)] font-semibold truncate max-w-[150px]">
                               {req.music?.title || 'Untitled Track'}
                             </span>
                           </div>
-                          <span className="text-zinc-400 text-[11px] shrink-0">
+                          <span className="text-[var(--sc-text-muted)] text-[11px] shrink-0">
                             {req.music?.genre || 'Electronic'}
                           </span>
                         </div>
@@ -909,7 +877,7 @@ export default function UserDashboardPage() {
                                 (e.currentTarget as HTMLImageElement).src = '/default_img/no_img.jpg';
                               }}
                             />
-                            <h4 className="text-xs font-medium text-white truncate">
+                            <h4 className="text-xs font-medium text-[var(--sc-text)] truncate">
                               {req.requester?.name || 'SoundCloud Artist'}
                             </h4>
                           </div>
@@ -926,7 +894,7 @@ export default function UserDashboardPage() {
                               requestActionMutation.mutate({ id: req.id, action: 'decline' })
                             }
                             disabled={requestActionMutation.isPending}
-                            className="w-full py-2 rounded-full border border-white/10 hover:border-white/30 text-zinc-400 hover:text-white text-xs font-semibold transition-colors cursor-pointer text-center"
+                            className="w-full py-2 rounded-full border border-[var(--sc-border)] hover:border-[var(--sc-border)] text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] text-xs font-semibold transition-colors cursor-pointer text-center"
                           >
                             Decline
                           </button>
@@ -947,17 +915,17 @@ export default function UserDashboardPage() {
                   )}
                 </div>
               ) : (
-                <div className="text-center py-10 px-4 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                  <p className="text-zinc-400 text-sm">No repost requests available yet.</p>
+                <div className="text-center py-10 px-4 rounded-xl bg-[var(--sc-subtle)] border border-[var(--sc-border)]">
+                  <p className="text-[var(--sc-text-muted)] text-sm">No repost requests available yet.</p>
                 </div>
               )}
             </div>
 
             {pendingRequests.length > 0 && (
-              <div className="pt-4 mt-4 border-t border-white/[0.08]">
+              <div className="pt-4 mt-4 border-t border-[var(--sc-border)]">
                 <Link
                   href="/user/reposts-request"
-                  className="w-full block text-center py-2.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] text-xs font-bold text-zinc-300 transition-colors"
+                  className="w-full block text-center py-2.5 rounded-full bg-[var(--sc-subtle)] hover:bg-[var(--sc-subtle)] text-xs font-bold text-[var(--sc-text-secondary)] transition-colors"
                 >
                   View all →
                 </Link>
@@ -972,24 +940,24 @@ export default function UserDashboardPage() {
       {/* ========================================================= */}
       {showCampaignsModal && (
         <div className="fixed inset-0 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4 z-50">
-          <div className="relative w-full max-w-2xl rounded-3xl bg-[#121212] border border-white/15 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="relative w-full max-w-2xl rounded-[var(--sc-radius-panel)] bg-[var(--sc-panel)] border border-[var(--sc-border)] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-6 border-b border-white/10 bg-white/[0.02]">
+            <div className="flex items-center justify-between p-6 border-b border-[var(--sc-border)] bg-[var(--sc-subtle)]">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#FF5500]/15 border border-[#FF5500]/30 flex items-center justify-center">
                   <RepostChainMark className="w-5 h-5 drop-shadow-[0_0_6px_rgba(255,85,0,0.5)]" />
                 </div>
                 <div>
-                  <h2 className="sc-display text-2xl font-black text-white tracking-tight">
+                  <h2 className="sc-display text-2xl font-black text-[var(--sc-text)] tracking-tight">
                     LAUNCH CAMPAIGN
                   </h2>
-                  <p className="text-xs text-zinc-400">Promote your track across the artist chain</p>
+                  <p className="text-xs text-[var(--sc-text-muted)]">Promote your track across the artist chain</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowCampaignsModal(false)}
-                className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[var(--sc-subtle)] hover:bg-[var(--sc-subtle)] text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -997,14 +965,14 @@ export default function UserDashboardPage() {
             </div>
 
             {/* Modal Type Pills */}
-            <div className="flex gap-2 p-4 border-b border-white/[0.08] bg-white/[0.01]">
+            <div className="flex gap-2 p-4 border-b border-[var(--sc-border)] bg-[var(--sc-subtle)]">
               <button
                 type="button"
                 onClick={() => setModalTab('tracks')}
-                className={`flex-1 py-2.5 px-4 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                className={`flex-1 py-2.5 px-4 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                   modalTab === 'tracks'
-                    ? 'bg-white text-black'
-                    : 'bg-white/[0.04] text-zinc-400 hover:text-white'
+                    ? 'bg-[var(--sc-contrast)] text-[var(--sc-on-contrast)]'
+                    : 'bg-[var(--sc-subtle)] text-[var(--sc-text-muted)] hover:text-[var(--sc-text)]'
                 }`}
               >
                 <Music className="w-4 h-4" />
@@ -1013,10 +981,10 @@ export default function UserDashboardPage() {
               <button
                 type="button"
                 onClick={() => setModalTab('playlists')}
-                className={`flex-1 py-2.5 px-4 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${
+                className={`flex-1 py-2.5 px-4 rounded-full text-xs font-bold flex items-center justify-center gap-2 transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                   modalTab === 'playlists'
-                    ? 'bg-white text-black'
-                    : 'bg-white/[0.04] text-zinc-400 hover:text-white'
+                    ? 'bg-[var(--sc-contrast)] text-[var(--sc-on-contrast)]'
+                    : 'bg-[var(--sc-subtle)] text-[var(--sc-text-muted)] hover:text-[var(--sc-text)]'
                 }`}
               >
                 <ListMusic className="w-4 h-4" />
@@ -1028,7 +996,7 @@ export default function UserDashboardPage() {
             <div className="p-6 overflow-y-auto space-y-6 flex-1">
               {/* URL Input */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-zinc-300 mb-2">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--sc-text-secondary)] mb-2">
                   Paste SoundCloud {modalTab === 'tracks' ? 'Track' : 'Playlist'} Link:
                 </label>
                 <div className="flex gap-2">
@@ -1038,7 +1006,7 @@ export default function UserDashboardPage() {
                       value={trackSearchQuery}
                       onChange={(e) => setTrackSearchQuery(e.target.value)}
                       placeholder={`https://soundcloud.com/artist/${modalTab === 'tracks' ? 'track-name' : 'sets/playlist'}`}
-                      className="w-full bg-white/[0.04] border border-white/10 focus:border-[#FF5500] rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-500 focus:outline-none transition-colors"
+                      className="sc-input w-full bg-[var(--sc-subtle)] border border-[var(--sc-border)] focus:border-[#FF5500] rounded-xl px-4 py-3 text-sm text-[var(--sc-text)] placeholder-zinc-500 focus:outline-none transition-colors"
                     />
                   </div>
                   <button
@@ -1059,7 +1027,7 @@ export default function UserDashboardPage() {
 
               {/* Select Existing Track */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[var(--sc-text-muted)] mb-2.5">
                   Or choose from your synced SoundCloud catalogue:
                 </label>
                 <div className="space-y-2 max-h-56 overflow-y-auto pr-1">
@@ -1077,29 +1045,29 @@ export default function UserDashboardPage() {
                           <div
                             key={t.urn}
                             onClick={() => setSelectedTrackUrn(t.urn)}
-                            className={`flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer ${
+                            className={`flex items-center justify-between p-3 rounded-xl border transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                               isSelected
-                                ? 'bg-[#FF5500]/15 border-[#FF5500] text-white shadow-lg shadow-[#FF5500]/10'
-                                : 'bg-white/[0.02] border-white/[0.08] hover:border-white/20 text-zinc-300'
+                                ? 'bg-[#FF5500]/15 border-[#FF5500] text-[var(--sc-text)] shadow-lg shadow-[#FF5500]/10'
+                                : 'bg-[var(--sc-subtle)] border-[var(--sc-border)] hover:border-[var(--sc-border)] text-[var(--sc-text-secondary)]'
                             }`}
                           >
                             <div className="flex items-center gap-3 min-w-0">
                               <img
                                 src={t.artwork_url || '/default_img/no_img.jpg'}
                                 alt={t.title}
-                                className="w-11 h-11 rounded-lg object-cover border border-white/10"
+                                className="w-11 h-11 rounded-lg object-cover border border-[var(--sc-border)]"
                                 onError={(e) => {
                                   (e.currentTarget as HTMLImageElement).src = '/default_img/no_img.jpg';
                                 }}
                               />
                               <div className="min-w-0">
-                                <h4 className="font-bold text-sm text-white truncate">{t.title}</h4>
-                                <span className="text-[11px] text-zinc-400">{t.genre || 'Electronic'}</span>
+                                <h4 className="font-bold text-sm text-[var(--sc-text)] truncate">{t.title}</h4>
+                                <span className="text-[11px] text-[var(--sc-text-muted)]">{t.genre || 'Electronic'}</span>
                               </div>
                             </div>
                             <span
                               className={`text-xs font-bold px-3 py-1 rounded-full ${
-                                isSelected ? 'bg-[#FF5500] text-white' : 'bg-white/[0.06] text-zinc-400'
+                                isSelected ? 'bg-[var(--sc-action)] text-white' : 'bg-[var(--sc-subtle)] text-[var(--sc-text-muted)]'
                               }`}
                             >
                               {isSelected ? 'Selected ✓' : 'Select'}
@@ -1109,7 +1077,7 @@ export default function UserDashboardPage() {
                       }
                     )
                   ) : (
-                    <p className="text-zinc-500 text-xs italic py-4 text-center">
+                    <p className="text-[var(--sc-text-muted)] text-xs italic py-4 text-center">
                       No tracks found. Paste a SoundCloud track URL above.
                     </p>
                   )}
@@ -1118,16 +1086,16 @@ export default function UserDashboardPage() {
 
               {/* Budget Allocation */}
               {selectedTrackUrn && (
-                <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+                <div className="p-5 rounded-[var(--sc-radius-card)] bg-[var(--sc-subtle)] border border-[var(--sc-border)] space-y-4">
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-sm font-bold text-white">Campaign Credit Budget</h4>
-                      <p className="text-xs text-zinc-400">
+                      <h4 className="text-sm font-bold text-[var(--sc-text)]">Campaign Credit Budget</h4>
+                      <p className="text-xs text-[var(--sc-text-muted)]">
                         Credits allocated to other artists for reposting this track
                       </p>
                     </div>
                     <div className="sc-display text-2xl font-black text-[#FF5500]">
-                      {campaignBudget} <span className="text-xs font-sans text-zinc-400">CREDITS</span>
+                      {campaignBudget} <span className="text-xs font-sans text-[var(--sc-text-muted)]">CREDITS</span>
                     </div>
                   </div>
 
@@ -1137,10 +1105,10 @@ export default function UserDashboardPage() {
                         key={preset}
                         type="button"
                         onClick={() => setCampaignBudget(preset)}
-                        className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                           campaignBudget === preset
-                            ? 'bg-[#FF5500] text-white'
-                            : 'bg-white/[0.06] text-zinc-400 hover:text-white'
+                            ? 'bg-[var(--sc-action)] text-white'
+                            : 'bg-[var(--sc-subtle)] text-[var(--sc-text-muted)] hover:text-[var(--sc-text)]'
                         }`}
                       >
                         {preset} Credits
@@ -1155,11 +1123,11 @@ export default function UserDashboardPage() {
                     step="10"
                     value={campaignBudget}
                     onChange={(e) => setCampaignBudget(Number(e.target.value))}
-                    className="w-full accent-[#FF5500] cursor-pointer"
+                    className="sc-input w-full accent-[#FF5500] cursor-pointer"
                   />
 
-                  <p className="text-[11px] text-zinc-400">
-                    Est. Reach: <span className="text-white font-bold">~{Math.round(campaignBudget * 180)} impressions</span> across {Math.round(campaignBudget / 2)} verified artist profiles.
+                  <p className="text-[11px] text-[var(--sc-text-muted)]">
+                    Est. Reach: <span className="text-[var(--sc-text)] font-bold">~{Math.round(campaignBudget * 180)} impressions</span> across {Math.round(campaignBudget / 2)} verified artist profiles.
                   </p>
 
                   <button
@@ -1188,21 +1156,21 @@ export default function UserDashboardPage() {
       {/* ========================================================= */}
       {showLowCreditModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50">
-          <div className="w-full max-w-md mx-auto rounded-3xl bg-[#121212] border border-white/15 shadow-2xl overflow-hidden flex flex-col">
+          <div className="w-full max-w-md mx-auto rounded-[var(--sc-radius-panel)] bg-[var(--sc-panel)] border border-[var(--sc-border)] shadow-2xl overflow-hidden flex flex-col">
             {/* Modal Header */}
-            <div className="flex justify-between items-center p-6 border-b border-white/10 bg-gradient-to-r from-red-500/10 to-transparent">
+            <div className="flex justify-between items-center p-6 border-b border-[var(--sc-border)] bg-gradient-to-r from-red-500/10 to-transparent">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-red-500 rounded-xl flex items-center justify-center shadow-lg shadow-red-500/20">
-                  <AlertTriangle className="w-5 h-5 text-white" />
+                  <AlertTriangle className="w-5 h-5 text-[var(--sc-text)]" />
                 </div>
-                <h2 className="sc-display text-xl font-bold text-white">
+                <h2 className="sc-display text-xl font-bold text-[var(--sc-text)]">
                   Low Credit Warning
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setShowLowCreditModal(false)}
-                className="w-9 h-9 rounded-full bg-white/[0.06] hover:bg-white/[0.12] text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[var(--sc-subtle)] hover:bg-[var(--sc-subtle)] text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] flex items-center justify-center transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -1214,10 +1182,10 @@ export default function UserDashboardPage() {
               <div className="w-20 h-20 bg-red-500/15 border border-red-500/30 rounded-full flex items-center justify-center mx-auto mb-6">
                 <Wallet className="w-10 h-10 text-red-500" />
               </div>
-              <p className="text-base font-semibold text-white mb-2">
+              <p className="text-base font-semibold text-[var(--sc-text)] mb-2">
                 You need a minimum of 50 credits to create a campaign.
               </p>
-              <p className="text-xs text-zinc-400 mb-6 leading-relaxed">
+              <p className="text-xs text-[var(--sc-text-muted)] mb-6 leading-relaxed">
                 Please add more credits to your account to proceed with campaign creation.
               </p>
               <Link

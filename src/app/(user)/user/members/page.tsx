@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { ArtistPageHeader } from '@/components/artist-page-header';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   ChevronDown,
@@ -26,7 +27,7 @@ import {
   ArrowRight,
   ListMusic,
 } from 'lucide-react';
-import { RepostChainMark, SoundCloudMark } from '@/components/public-layout';
+import { SoundCloudMark } from '@/components/public-layout';
 
 const ALL_GENRES = [
   'All Genres',
@@ -241,75 +242,39 @@ export default function MembersPage() {
     (likeable ? 2 : 0);
 
   return (
-    <div className="sc-dash space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="sc-dash sc-page">
       {/* ========================================================= */}
       {/* 1. SIGNATURE EDITORIAL HERO SECTION */}
       {/* ========================================================= */}
-      <div className="relative rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-[1px] shadow-2xl">
-        <div className="rounded-[23px] bg-[#121212] p-6 sm:p-8 relative overflow-hidden">
-          {/* Subtle Ambient Radial Glow */}
-          <div
-            className="absolute -top-24 -right-24 w-80 h-80 bg-[#FF5500]/15 rounded-full blur-[100px] pointer-events-none"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div>
-              {/* Official Rounded Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 mb-3.5 backdrop-blur-sm">
-                <RepostChainMark className="w-3.5 h-3.5 drop-shadow-[0_0_6px_rgba(255,85,0,0.4)]" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-300">
-                  CREATOR COMMUNITY
-                </span>
-                <span className="w-1 h-1 rounded-full bg-white/20" />
-                <span className="text-[10px] font-mono text-[#FF5500] font-bold flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-                  SOUNDCLOUD NETWORK
-                </span>
-              </div>
-
-              {/* Bold All-Caps Display Headline */}
-              <h1 className="sc-display text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-[0.95]">
-                ARTIST <span className="text-[#FF5500]">COMMUNITY</span>
-              </h1>
-              <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl font-normal leading-relaxed">
-                Connect directly with verified SoundCloud artists, explore genre curators, and send direct repost requests to expand your reach.
-              </p>
-            </div>
-
-            {/* Quick Action Navigation matching other pages */}
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link
+      <ArtistPageHeader eyebrow="CREATOR COMMUNITY" status="SOUNDCLOUD NETWORK" title={<>ARTIST <span>COMMUNITY</span></>} description="Connect directly with verified SoundCloud artists, explore genre curators, and send direct repost requests to expand your reach.">
+        <Link
                 href="/user/chat"
-                className="sc-pill-dark px-5 py-3 text-xs sm:text-sm font-bold border border-white/15 hover:border-white/40 transition-all flex items-center gap-2"
+                className="sc-button sc-button-secondary"
               >
                 <MessageSquare className="w-4 h-4 text-[#FF5500]" />
                 <span>Collab Chat</span>
               </Link>
 
-              <Link
+        <Link
                 href="/user/reposts-request"
-                className="sc-pill-dark px-5 py-3 text-xs sm:text-sm font-bold border border-white/15 hover:border-white/40 transition-all flex items-center gap-2"
+                className="sc-button sc-button-secondary"
               >
                 <Send className="w-4 h-4 text-[#FF5500]" />
                 <span>Direct Requests</span>
               </Link>
 
-              <Link
+        <Link
                 href="/user/campaign-management/campaigns"
-                className="sc-pill-white px-6 py-3 text-xs sm:text-sm font-bold shadow-xl shadow-white/5 flex items-center gap-2"
+                className="sc-button sc-button-primary"
               >
                 <Radio className="w-4 h-4" />
                 <span>Campaign Feed</span>
               </Link>
-            </div>
-          </div>
-        </div>
-      </div>
+      </ArtistPageHeader>
 
       {/* Success Notification Banner */}
       {successToast && (
-        <div className="p-4 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold flex items-center justify-between shadow-lg animate-in fade-in slide-in-from-top-2 duration-300">
+        <div className="p-4 rounded-[var(--sc-radius-card)] bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold flex items-center justify-between shadow-lg animate-in fade-in slide-in-from-top-2 duration-300">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
             <span>{successToast}</span>
@@ -317,7 +282,7 @@ export default function MembersPage() {
           <button
             type="button"
             onClick={() => setSuccessToast(null)}
-            className="text-emerald-400 hover:text-white cursor-pointer"
+            className="text-emerald-400 hover:text-[var(--sc-text)] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -327,7 +292,7 @@ export default function MembersPage() {
       {/* ========================================================= */}
       {/* 2. UNDERLINE TABS (Matching Performance Overview & Feed) */}
       {/* ========================================================= */}
-      <div className="border-b border-gray-200 dark:border-white/[0.1] mb-5">
+      <div className="border-b border-[var(--sc-border)] mb-5">
         <nav className="-mb-px flex space-x-6 sm:space-x-8 overflow-x-auto no-scrollbar">
           <button
             type="button"
@@ -335,10 +300,10 @@ export default function MembersPage() {
               setActiveTab('all');
               setPage(1);
             }}
-            className={`tab-button pb-3 text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
+            className={`sc-tab pb-3 text-sm sm:text-base font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
               activeTab === 'all'
                 ? 'border-[#FF5500] text-[#FF5500]'
-                : 'border-transparent text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-zinc-700'
+                : 'border-transparent text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] hover:border-[var(--sc-border)]'
             }`}
           >
             <span>All Artists</span>
@@ -351,10 +316,10 @@ export default function MembersPage() {
               setActiveTab('favourites');
               setPage(1);
             }}
-            className={`tab-button pb-3 text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
+            className={`sc-tab pb-3 text-sm sm:text-base font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
               activeTab === 'favourites'
                 ? 'border-[#FF5500] text-[#FF5500]'
-                : 'border-transparent text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-zinc-700'
+                : 'border-transparent text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] hover:border-[var(--sc-border)]'
             }`}
           >
             <Star className="w-3.5 h-3.5 fill-[#FF5500] text-[#FF5500]" />
@@ -368,10 +333,10 @@ export default function MembersPage() {
               setActiveTab('pro');
               setPage(1);
             }}
-            className={`tab-button pb-3 text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
+            className={`sc-tab pb-3 text-sm sm:text-base font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
               activeTab === 'pro'
                 ? 'border-[#FF5500] text-[#FF5500]'
-                : 'border-transparent text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-zinc-700'
+                : 'border-transparent text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] hover:border-[var(--sc-border)]'
             }`}
           >
             <Crown className="w-3.5 h-3.5 text-[#FF5500]" />
@@ -393,23 +358,23 @@ export default function MembersPage() {
               setOpenGenreDropdown(!openGenreDropdown);
               setOpenCostDropdown(false);
             }}
-            className={`w-full sm:w-auto px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center justify-between sm:justify-start gap-2 transition-all shadow-sm cursor-pointer ${
+            className={`w-full sm:w-auto px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center justify-between sm:justify-start gap-2 transition-[background-color,border-color,color,box-shadow,transform,opacity] shadow-sm cursor-pointer ${
               selectedGenres.length > 0
                 ? 'bg-orange-50 dark:bg-[#FF5500]/15 border border-orange-300 dark:border-[#FF5500]/50 text-[#FF5500]'
-                : 'border border-gray-300 dark:border-white/10 bg-white hover:bg-gray-50 text-slate-700 dark:bg-[#181818] dark:hover:bg-[#202020] dark:text-white'
+                : 'border border-[var(--sc-border)] bg-[var(--sc-raised)] hover:bg-[var(--sc-hover)] text-[var(--sc-text)]'
             }`}
           >
             <Music className="w-4 h-4 text-[#FF5500] shrink-0" />
             <span className="truncate">
               Genre {selectedGenres.length > 0 ? `/ ${selectedGenres.length}` : ''}
             </span>
-            <ChevronDown className="w-4 h-4 text-slate-400 dark:text-zinc-400 shrink-0" />
+            <ChevronDown className="w-4 h-4 text-[var(--sc-text-muted)] shrink-0" />
           </button>
 
           {openGenreDropdown && (
-            <div className="absolute left-0 mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-sm rounded-2xl shadow-2xl bg-white dark:bg-[#161616] border border-gray-200 dark:border-white/10 p-3.5 max-h-96 overflow-y-auto z-50">
-              <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-gray-200 dark:border-white/[0.08]">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-bold">
+            <div className="absolute left-0 mt-2 w-[calc(100vw-2rem)] sm:w-96 max-w-sm rounded-[var(--sc-radius-card)] shadow-2xl bg-[var(--sc-raised)] border border-[var(--sc-border)] p-3.5 max-h-96 overflow-y-auto z-50">
+              <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--sc-border)]">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--sc-text-muted)] font-bold">
                   SELECT GENRES ({selectedGenres.length} ACTIVE)
                 </span>
                 {selectedGenres.length > 0 && (
@@ -437,10 +402,10 @@ export default function MembersPage() {
                       key={g}
                       type="button"
                       onClick={() => toggleGenre(g)}
-                      className={`inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                      className={`inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-lg transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                         isSelected
-                          ? 'bg-[#FF5500] text-white shadow-md shadow-[#FF5500]/30'
-                          : 'bg-gray-100 dark:bg-white/[0.06] text-slate-700 dark:text-zinc-300 hover:bg-gray-200 dark:hover:bg-white/[0.12]'
+                          ? 'bg-[var(--sc-action)] text-white shadow-md shadow-[#FF5500]/30'
+                          : 'bg-[var(--sc-subtle)] text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)]'
                       }`}
                     >
                       {g}
@@ -460,9 +425,9 @@ export default function MembersPage() {
               setOpenCostDropdown(!openCostDropdown);
               setOpenGenreDropdown(false);
             }}
-            className="w-full sm:w-auto px-4 py-2 text-xs sm:text-sm font-semibold rounded-full border border-gray-300 dark:border-white/10 bg-white hover:bg-gray-50 text-slate-700 dark:bg-[#181818] dark:hover:bg-[#202020] dark:text-white flex items-center justify-between gap-2.5 transition-all shadow-sm cursor-pointer"
+            className="w-full sm:w-auto px-4 py-2 text-xs sm:text-sm font-semibold rounded-full border border-[var(--sc-border)] bg-[var(--sc-raised)] hover:bg-[var(--sc-hover)] text-[var(--sc-text)] flex items-center justify-between gap-2.5 transition-[background-color,border-color,color,box-shadow,transform,opacity] shadow-sm cursor-pointer"
           >
-            <span className="text-slate-500 dark:text-zinc-400 truncate">Sort /</span>
+            <span className="text-[var(--sc-text-muted)] truncate">Sort /</span>
             <span className="text-[#FF5500] font-bold">
               {costOrder === 'low_to_high'
                 ? 'Price: Low to High'
@@ -470,11 +435,11 @@ export default function MembersPage() {
                 ? 'Price: High to Low'
                 : 'Recently Active'}
             </span>
-            <ChevronDown className="w-4 h-4 text-slate-400 dark:text-zinc-400 shrink-0" />
+            <ChevronDown className="w-4 h-4 text-[var(--sc-text-muted)] shrink-0" />
           </button>
 
           {openCostDropdown && (
-            <div className="absolute left-0 mt-2 w-56 rounded-xl shadow-xl bg-white dark:bg-[#161616] border border-gray-200 dark:border-white/10 p-1.5 z-50">
+            <div className="absolute left-0 mt-2 w-56 rounded-xl shadow-xl bg-[var(--sc-raised)] border border-[var(--sc-border)] p-1.5 z-50">
               <button
                 type="button"
                 onClick={() => {
@@ -484,8 +449,8 @@ export default function MembersPage() {
                 }}
                 className={`w-full text-left px-3 py-2 text-xs font-semibold rounded-lg flex items-center justify-between transition-colors cursor-pointer ${
                   costOrder === 'none'
-                    ? 'bg-[#FF5500] text-white font-bold'
-                    : 'text-slate-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-white/[0.08]'
+                    ? 'bg-[var(--sc-action)] text-white font-bold'
+                    : 'text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)]'
                 }`}
               >
                 <span>Recently Active (Default)</span>
@@ -501,8 +466,8 @@ export default function MembersPage() {
                 }}
                 className={`w-full text-left px-3 py-2 text-xs font-semibold rounded-lg flex items-center justify-between transition-colors cursor-pointer ${
                   costOrder === 'low_to_high'
-                    ? 'bg-[#FF5500] text-white font-bold'
-                    : 'text-slate-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-white/[0.08]'
+                    ? 'bg-[var(--sc-action)] text-white font-bold'
+                    : 'text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)]'
                 }`}
               >
                 <span>Price: Low to High</span>
@@ -518,8 +483,8 @@ export default function MembersPage() {
                 }}
                 className={`w-full text-left px-3 py-2 text-xs font-semibold rounded-lg flex items-center justify-between transition-colors cursor-pointer ${
                   costOrder === 'high_to_low'
-                    ? 'bg-[#FF5500] text-white font-bold'
-                    : 'text-slate-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-white/[0.08]'
+                    ? 'bg-[var(--sc-action)] text-white font-bold'
+                    : 'text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)]'
                 }`}
               >
                 <span>Price: High to Low</span>
@@ -531,8 +496,8 @@ export default function MembersPage() {
 
         {/* Compact Search Bar directly aligned with filters */}
         <div className="flex-1 sm:max-w-md w-full">
-          <div className="relative flex items-center bg-white dark:bg-[#181818] border border-gray-300 dark:border-white/10 focus-within:border-[#FF5500] focus-within:ring-2 focus-within:ring-[#FF5500]/20 rounded-full transition-all shadow-sm">
-            <Search className="w-4 h-4 text-slate-400 dark:text-zinc-500 ml-3.5 shrink-0" />
+          <div className="relative flex items-center bg-[var(--sc-raised)] border border-[var(--sc-border)] focus-within:border-[#FF5500] focus-within:ring-2 focus-within:ring-[#FF5500]/20 rounded-full transition-[background-color,border-color,color,box-shadow,transform,opacity] shadow-sm">
+            <Search className="w-4 h-4 text-[var(--sc-text-muted)] ml-3.5 shrink-0" />
             <input
               type="text"
               value={search}
@@ -541,7 +506,7 @@ export default function MembersPage() {
                 setPage(1);
               }}
               placeholder="Search by artist name or SoundCloud URL..."
-              className="w-full bg-transparent text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 py-2 pl-2.5 pr-8 focus:outline-none"
+              className="sc-input w-full bg-transparent text-xs sm:text-sm text-[var(--sc-text)] placeholder-slate-400 dark:placeholder-zinc-500 py-2 pl-2.5 pr-8 focus:outline-none"
             />
             {search && (
               <button
@@ -550,7 +515,7 @@ export default function MembersPage() {
                   setSearch('');
                   setPage(1);
                 }}
-                className="absolute right-3 text-slate-400 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-white cursor-pointer"
+                className="absolute right-3 text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -562,7 +527,7 @@ export default function MembersPage() {
       {/* Active Genre Pills Strip */}
       {selectedGenres.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 mb-6">
-          <span className="text-xs font-mono uppercase text-slate-500 dark:text-zinc-400 mr-1">
+          <span className="text-xs font-mono uppercase text-[var(--sc-text-muted)] mr-1">
             Active:
           </span>
           {selectedGenres.map((g) => (
@@ -586,7 +551,7 @@ export default function MembersPage() {
               setSelectedGenres([]);
               setPage(1);
             }}
-            className="text-xs text-slate-500 dark:text-zinc-400 hover:text-[#FF5500] underline ml-2 cursor-pointer"
+            className="text-xs text-[var(--sc-text-muted)] hover:text-[#FF5500] underline ml-2 cursor-pointer"
           >
             Clear all
           </button>
@@ -601,7 +566,7 @@ export default function MembersPage() {
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div
               key={i}
-              className="h-72 rounded-2xl bg-white dark:bg-[#121212] border border-gray-200 dark:border-white/[0.08] animate-pulse shadow-sm"
+              className="h-72 rounded-[var(--sc-radius-card)] bg-[var(--sc-panel)] border border-[var(--sc-border)] animate-pulse shadow-sm"
             />
           ))}
         </div>
@@ -610,7 +575,7 @@ export default function MembersPage() {
           {members.map((member) => (
             <div
               key={member.urn}
-              className="relative rounded-2xl bg-white dark:bg-[#121212] border border-gray-200 dark:border-white/[0.08] hover:border-gray-300 dark:hover:border-white/20 transition-all duration-300 shadow-sm hover:shadow-md flex flex-col justify-between p-5 group"
+              className="relative rounded-[var(--sc-radius-card)] bg-[var(--sc-panel)] border border-[var(--sc-border)] hover:border-[var(--sc-border)] transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 shadow-sm hover:shadow-md flex flex-col justify-between p-5 group"
             >
               {/* Top Row: Avatar, Badge, Star */}
               <div>
@@ -621,14 +586,14 @@ export default function MembersPage() {
                       <img
                         src={member.avatar || '/default_img/no_img.jpg'}
                         alt={member.name}
-                        className="w-14 h-14 rounded-full object-cover border-2 border-gray-200 dark:border-white/10 shadow-sm"
+                        className="w-14 h-14 rounded-full object-cover border-2 border-[var(--sc-border)] shadow-sm"
                         onError={(e) => {
                           (e.currentTarget as HTMLImageElement).src = '/default_img/no_img.jpg';
                         }}
                       />
                       {member.isOnline ? (
                         <div
-                          className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[#10B981] rounded-full border-2 border-white dark:border-[#121212] shadow-sm"
+                          className="absolute -bottom-0.5 -right-0.5 w-4 h-4 bg-[#10B981] rounded-full border-2 border-[var(--sc-border)] shadow-sm"
                           title="Online now"
                         />
                       ) : member.offlineStatus !== 'Offline' ? (
@@ -650,8 +615,8 @@ export default function MembersPage() {
                             <span>{member.planName}</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-100 dark:bg-white/[0.06] text-slate-600 dark:text-zinc-400 border border-gray-200 dark:border-white/5">
-                            <Zap className="w-3 h-3 text-slate-400 dark:text-zinc-400" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--sc-subtle)] text-[var(--sc-text-muted)] border border-[var(--sc-border)]">
+                            <Zap className="w-3 h-3 text-[var(--sc-text-muted)]" />
                             <span>Free Plan</span>
                           </span>
                         )}
@@ -662,12 +627,12 @@ export default function MembersPage() {
                         href={member.soundcloud_permalink_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-bold text-base text-slate-900 dark:text-white hover:text-[#FF5500] dark:hover:text-[#FF5500] transition-colors truncate flex items-center gap-1 group/link"
+                        className="font-bold text-base text-[var(--sc-text)] hover:text-[#FF5500] dark:hover:text-[#FF5500] transition-colors truncate flex items-center gap-1 group/link"
                       >
                         <span className="truncate">{member.name}</span>
                         <ExternalLink className="w-3 h-3 opacity-0 group-hover/link:opacity-100 transition-opacity shrink-0 text-[#FF5500]" />
                       </a>
-                      <p className="text-[11px] text-slate-500 dark:text-zinc-500 font-medium">
+                      <p className="text-[11px] text-[var(--sc-text-muted)] font-medium">
                         Joined {new Date(member.created_at).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}
                       </p>
                     </div>
@@ -677,14 +642,14 @@ export default function MembersPage() {
                   <button
                     type="button"
                     onClick={() => toggleStarMutation.mutate(member.urn)}
-                    className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-white/[0.08] transition-colors cursor-pointer shrink-0"
+                    className="p-2 rounded-full hover:bg-[var(--sc-subtle)] transition-colors cursor-pointer shrink-0"
                     title={member.isStarred ? 'Remove from Favourites' : 'Add to Favourites'}
                   >
                     <Star
                       className={`w-5 h-5 transition-transform active:scale-125 ${
                         member.isStarred
                           ? 'fill-[#FF5500] text-[#FF5500]'
-                          : 'text-gray-300 dark:text-zinc-600 hover:text-gray-400 dark:hover:text-zinc-400'
+                          : 'text-[var(--sc-text-muted)] hover:text-[var(--sc-text-muted)]'
                       }`}
                     />
                   </button>
@@ -695,26 +660,26 @@ export default function MembersPage() {
                   {member.genres.slice(0, 3).map((g) => (
                     <span
                       key={g}
-                      className="inline-block px-2 py-0.5 bg-gray-100 dark:bg-white/[0.04] text-slate-600 dark:text-zinc-400 text-[10px] rounded-full font-semibold whitespace-nowrap shrink-0 border border-gray-200/60 dark:border-white/5"
+                      className="inline-block px-2 py-0.5 bg-[var(--sc-subtle)] text-[var(--sc-text-muted)] text-[10px] rounded-full font-semibold whitespace-nowrap shrink-0 border border-[var(--sc-border)]"
                     >
                       {g}
                     </span>
                   ))}
                   {member.genres.length > 3 && (
-                    <span className="text-[10px] text-slate-400 dark:text-zinc-500 font-mono">
+                    <span className="text-[10px] text-[var(--sc-text-muted)] font-mono">
                       +{member.genres.length - 3}
                     </span>
                   )}
                 </div>
 
                 {/* KPI Stats Grid */}
-                <div className="grid grid-cols-4 gap-2 py-2.5 px-3 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/5 mb-4 text-center">
+                <div className="grid grid-cols-4 gap-2 py-2.5 px-3 rounded-xl bg-[var(--sc-subtle)] border border-[var(--sc-border)] mb-4 text-center">
                   <div>
-                    <div className="text-[10px] font-mono uppercase text-slate-500 dark:text-zinc-500 flex items-center justify-center gap-1">
+                    <div className="text-[10px] font-mono uppercase text-[var(--sc-text-muted)] flex items-center justify-center gap-1">
                       <Users className="w-3 h-3 text-[#FF5500]" />
                       <span>Fans</span>
                     </div>
-                    <div className="text-xs font-black font-mono text-slate-900 dark:text-white mt-0.5">
+                    <div className="text-xs font-black font-mono text-[var(--sc-text)] mt-0.5">
                       {member.followers_count >= 1000
                         ? `${(member.followers_count / 1000).toFixed(1)}k`
                         : member.followers_count}
@@ -722,17 +687,17 @@ export default function MembersPage() {
                   </div>
 
                   <div>
-                    <div className="text-[10px] font-mono uppercase text-slate-500 dark:text-zinc-500 flex items-center justify-center gap-1">
+                    <div className="text-[10px] font-mono uppercase text-[var(--sc-text-muted)] flex items-center justify-center gap-1">
                       <Music className="w-3 h-3 text-[#FF5500]" />
                       <span>Tracks</span>
                     </div>
-                    <div className="text-xs font-black font-mono text-slate-900 dark:text-white mt-0.5">
+                    <div className="text-xs font-black font-mono text-[var(--sc-text)] mt-0.5">
                       {member.track_count}
                     </div>
                   </div>
 
                   <div>
-                    <div className="text-[10px] font-mono uppercase text-slate-500 dark:text-zinc-500">
+                    <div className="text-[10px] font-mono uppercase text-[var(--sc-text-muted)]">
                       Response
                     </div>
                     <div className="text-xs font-black font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
@@ -741,7 +706,7 @@ export default function MembersPage() {
                   </div>
 
                   <div>
-                    <div className="text-[10px] font-mono uppercase text-slate-500 dark:text-zinc-500">
+                    <div className="text-[10px] font-mono uppercase text-[var(--sc-text-muted)]">
                       Cost
                     </div>
                     <div className="text-xs font-black font-mono text-[#FF5500] mt-0.5">
@@ -752,11 +717,11 @@ export default function MembersPage() {
               </div>
 
               {/* Action Buttons Row */}
-              <div className="flex items-center gap-2 pt-2 border-t border-gray-100 dark:border-white/[0.06]">
+              <div className="flex items-center gap-2 pt-2 border-t border-[var(--sc-border)]">
                 <button
                   type="button"
                   onClick={() => openRequestModal(member)}
-                  className="flex-1 py-2 px-3 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FF5500] hover:bg-[#ff6a1a] text-white shadow-md shadow-[#FF5500]/25 transition-all flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.01] active:scale-95"
+                  className="flex-1 py-2 px-3 rounded-full text-xs font-bold uppercase tracking-wider bg-[var(--sc-action)] hover:bg-[var(--sc-action-hover)] text-white shadow-md shadow-[#FF5500]/25 transition-[background-color,border-color,color,box-shadow,transform,opacity] flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.01] active:scale-95"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Request ({member.repost_price}c)</span>
@@ -764,7 +729,7 @@ export default function MembersPage() {
 
                 <Link
                   href={`/user/chat?partner=${encodeURIComponent(member.urn)}`}
-                  className="px-3 py-2 rounded-full text-xs font-bold bg-gray-100 hover:bg-gray-200 text-slate-700 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] dark:text-zinc-300 border border-gray-200 dark:border-white/10 transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-3 py-2 rounded-full text-xs font-bold bg-[var(--sc-subtle)] hover:bg-[var(--sc-subtle)] text-[var(--sc-text-secondary)] border border-[var(--sc-border)] transition-[background-color,border-color,color,box-shadow,transform,opacity] flex items-center justify-center gap-1.5 cursor-pointer shadow-xs"
                   title="Send message in Collab Chat"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-[#FF5500]" />
@@ -775,14 +740,14 @@ export default function MembersPage() {
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 px-4 rounded-3xl bg-white dark:bg-[#121212] border border-gray-200 dark:border-white/[0.08] shadow-sm">
-          <div className="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#FF5500]/10 flex items-center justify-center text-[#FF5500]">
+        <div className="text-center py-16 px-4 rounded-[var(--sc-radius-panel)] bg-[var(--sc-panel)] border border-[var(--sc-border)] shadow-sm">
+          <div className="w-14 h-14 mx-auto mb-3 rounded-[var(--sc-radius-card)] bg-[#FF5500]/10 flex items-center justify-center text-[#FF5500]">
             <Users className="w-7 h-7" />
           </div>
-          <h3 className="sc-display text-xl font-bold text-slate-900 dark:text-white mb-1">
+          <h3 className="sc-display text-xl font-bold text-[var(--sc-text)] mb-1">
             No Members Found
           </h3>
-          <p className="text-slate-500 dark:text-zinc-400 text-sm max-w-md mx-auto mb-5 font-normal">
+          <p className="text-[var(--sc-text-muted)] text-sm max-w-md mx-auto mb-5 font-normal">
             No creators match the current filter criteria or search query. Try resetting filters to explore more artists.
           </p>
           <button
@@ -805,13 +770,13 @@ export default function MembersPage() {
       {/* 5. PAGINATION CONTROLS */}
       {/* ========================================================= */}
       {pagination.totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between border-t border-gray-200 dark:border-white/[0.08] mt-6 pt-4 gap-3">
-          <div className="text-xs font-mono text-slate-500 dark:text-zinc-400">
-            SHOWING <span className="font-bold text-slate-900 dark:text-white">{(page - 1) * 12 + 1}</span> TO{' '}
-            <span className="font-bold text-slate-900 dark:text-white">
+        <div className="flex flex-col sm:flex-row items-center justify-between border-t border-[var(--sc-border)] mt-6 pt-4 gap-3">
+          <div className="text-xs font-mono text-[var(--sc-text-muted)]">
+            SHOWING <span className="font-bold text-[var(--sc-text)]">{(page - 1) * 12 + 1}</span> TO{' '}
+            <span className="font-bold text-[var(--sc-text)]">
               {Math.min(page * 12, pagination.total)}
             </span>{' '}
-            OF <span className="font-bold text-slate-900 dark:text-white">{pagination.total}</span> ARTISTS
+            OF <span className="font-bold text-[var(--sc-text)]">{pagination.total}</span> ARTISTS
           </div>
 
           <div className="flex items-center gap-1.5">
@@ -819,7 +784,7 @@ export default function MembersPage() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full bg-white dark:bg-white/[0.06] border border-gray-300 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:bg-gray-50 dark:hover:bg-white/[0.12] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1 transition-all shadow-sm"
+              className="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1 transition-[background-color,border-color,color,box-shadow,transform,opacity] shadow-sm"
             >
               <ChevronLeft className="w-3.5 h-3.5" />
               <span>Previous</span>
@@ -832,15 +797,15 @@ export default function MembersPage() {
                 return (
                   <span key={p} className="flex items-center">
                     {prev && p - prev > 1 && (
-                      <span className="px-2 text-xs font-mono text-gray-400 dark:text-zinc-500">...</span>
+                      <span className="px-2 text-xs font-mono text-[var(--sc-text-muted)]">...</span>
                     )}
                     <button
                       type="button"
                       onClick={() => setPage(p)}
-                      className={`w-8 h-8 text-xs font-mono font-bold rounded-full transition-all cursor-pointer ${
+                      className={`w-8 h-8 text-xs font-mono font-bold rounded-full transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                         page === p
-                          ? 'bg-[#FF5500] text-white shadow-md shadow-[#FF5500]/30'
-                          : 'bg-white dark:bg-white/[0.06] border border-gray-300 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:bg-gray-50 dark:hover:bg-white/[0.12]'
+                          ? 'bg-[var(--sc-action)] text-white shadow-md shadow-[#FF5500]/30'
+                          : 'bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)]'
                       }`}
                     >
                       {p}
@@ -853,7 +818,7 @@ export default function MembersPage() {
               type="button"
               disabled={page >= pagination.totalPages}
               onClick={() => setPage((p) => Math.min(pagination.totalPages, p + 1))}
-              className="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full bg-white dark:bg-white/[0.06] border border-gray-300 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:bg-gray-50 dark:hover:bg-white/[0.12] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1 transition-all shadow-sm"
+              className="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1 transition-[background-color,border-color,color,box-shadow,transform,opacity] shadow-sm"
             >
               <span>Next</span>
               <ChevronRight className="w-3.5 h-3.5" />
@@ -867,19 +832,19 @@ export default function MembersPage() {
       {/* ========================================================= */}
       {selectedTargetMember && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
-          <div className="w-full max-w-2xl bg-white dark:bg-[#141414] border border-gray-200 dark:border-white/15 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+          <div className="w-full max-w-2xl bg-[var(--sc-subtle)] border border-[var(--sc-border)] rounded-[var(--sc-radius-panel)] shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
             {/* Modal Header */}
-            <div className="p-6 border-b border-gray-200 dark:border-white/10 flex items-center justify-between bg-gray-50/50 dark:bg-white/[0.02]">
+            <div className="p-6 border-b border-[var(--sc-border)] flex items-center justify-between bg-[var(--sc-subtle)]">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-[#FF5500]/15 flex items-center justify-center text-[#FF5500]">
+                <div className="w-10 h-10 rounded-[var(--sc-radius-card)] bg-[#FF5500]/15 flex items-center justify-center text-[#FF5500]">
                   <Send className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="sc-display text-lg font-black text-slate-900 dark:text-white tracking-wider">
+                  <h3 className="sc-display text-lg font-black text-[var(--sc-text)] tracking-wider">
                     {modalStep === 'select-music' ? 'SELECT YOUR TRACK OR PLAYLIST' : 'CONFIRM DIRECT REQUEST'}
                   </h3>
-                  <p className="text-xs text-slate-500 dark:text-zinc-400">
-                    Sending to <strong className="text-slate-800 dark:text-white">{selectedTargetMember.name}</strong> ({selectedTargetMember.repost_price} base credits)
+                  <p className="text-xs text-[var(--sc-text-muted)]">
+                    Sending to <strong className="text-[var(--sc-text)]">{selectedTargetMember.name}</strong> ({selectedTargetMember.repost_price} base credits)
                   </p>
                 </div>
               </div>
@@ -887,7 +852,7 @@ export default function MembersPage() {
               <button
                 type="button"
                 onClick={closeModal}
-                className="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full bg-[var(--sc-subtle)] hover:bg-[var(--sc-subtle)] text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -897,14 +862,14 @@ export default function MembersPage() {
             {modalStep === 'select-music' && (
               <div className="p-6 flex-1 overflow-y-auto space-y-4">
                 {/* Tabs: Tracks vs Playlists */}
-                <div className="flex rounded-full bg-gray-100 dark:bg-white/[0.04] p-1 border border-gray-200 dark:border-white/5">
+                <div className="flex rounded-full bg-[var(--sc-subtle)] p-1 border border-[var(--sc-border)]">
                   <button
                     type="button"
                     onClick={() => setMusicTab('tracks')}
-                    className={`flex-1 py-2 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                    className={`flex-1 py-2 rounded-full text-xs font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] flex items-center justify-center gap-2 cursor-pointer ${
                       musicTab === 'tracks'
-                        ? 'bg-white dark:bg-white/10 text-slate-900 dark:text-white shadow-sm'
-                        : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[var(--sc-subtle)] text-[var(--sc-text)] shadow-sm'
+                        : 'text-[var(--sc-text-muted)] hover:text-[var(--sc-text)]'
                     }`}
                   >
                     <Music className="w-3.5 h-3.5 text-[#FF5500]" />
@@ -914,10 +879,10 @@ export default function MembersPage() {
                   <button
                     type="button"
                     onClick={() => setMusicTab('playlists')}
-                    className={`flex-1 py-2 rounded-full text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                    className={`flex-1 py-2 rounded-full text-xs font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] flex items-center justify-center gap-2 cursor-pointer ${
                       musicTab === 'playlists'
-                        ? 'bg-white dark:bg-white/10 text-slate-900 dark:text-white shadow-sm'
-                        : 'text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
+                        ? 'bg-[var(--sc-subtle)] text-[var(--sc-text)] shadow-sm'
+                        : 'text-[var(--sc-text-muted)] hover:text-[var(--sc-text)]'
                     }`}
                   >
                     <ListMusic className="w-3.5 h-3.5 text-[#FF5500]" />
@@ -926,8 +891,8 @@ export default function MembersPage() {
                 </div>
 
                 {/* Search input */}
-                <div className="relative flex items-center bg-gray-50 dark:bg-white/[0.04] border border-gray-200 dark:border-white/10 rounded-xl px-3.5 py-2.5">
-                  <Search className="w-4 h-4 text-slate-400 dark:text-zinc-500 mr-2 shrink-0" />
+                <div className="relative flex items-center bg-[var(--sc-subtle)] border border-[var(--sc-border)] rounded-xl px-3.5 py-2.5">
+                  <Search className="w-4 h-4 text-[var(--sc-text-muted)] mr-2 shrink-0" />
                   <input
                     type="text"
                     value={musicSearchQuery}
@@ -937,7 +902,7 @@ export default function MembersPage() {
                         ? 'Filter your tracks by title...'
                         : 'Filter your playlists by title...'
                     }
-                    className="w-full bg-transparent text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none"
+                    className="sc-input w-full bg-transparent text-xs sm:text-sm text-[var(--sc-text)] placeholder-slate-400 dark:placeholder-zinc-500 focus:outline-none"
                   />
                 </div>
 
@@ -952,22 +917,22 @@ export default function MembersPage() {
                             setSelectedMusic(track);
                             setModalStep('configure-request');
                           }}
-                          className="flex items-center justify-between p-3 rounded-2xl bg-gray-50 hover:bg-orange-50 dark:bg-white/[0.03] dark:hover:bg-white/[0.08] border border-gray-200/60 hover:border-orange-300 dark:border-white/5 dark:hover:border-[#FF5500]/40 transition-all cursor-pointer group"
+                          className="flex items-center justify-between p-3 rounded-[var(--sc-radius-card)] bg-[var(--sc-subtle)] hover:bg-orange-50 hover:bg-[var(--sc-subtle)] border border-[var(--sc-border)] hover:border-orange-300 dark:hover:border-[#FF5500]/40 transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer group"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <img
                               src={track.artwork_url || '/default_img/no_img.jpg'}
                               alt={track.title}
-                              className="w-12 h-12 rounded-xl object-cover border border-gray-200 dark:border-white/10 shrink-0"
+                              className="w-12 h-12 rounded-xl object-cover border border-[var(--sc-border)] shrink-0"
                               onError={(e) => {
                                 (e.currentTarget as HTMLImageElement).src = '/default_img/no_img.jpg';
                               }}
                             />
                             <div className="min-w-0">
-                              <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-[#FF5500] transition-colors">
+                              <p className="text-xs sm:text-sm font-bold text-[var(--sc-text)] truncate group-hover:text-[#FF5500] transition-colors">
                                 {track.title}
                               </p>
-                              <span className="text-[10px] text-slate-500 dark:text-zinc-400 font-mono">
+                              <span className="text-[10px] text-[var(--sc-text-muted)] font-mono">
                                 {track.genre || 'Electronic'} • Track
                               </span>
                             </div>
@@ -980,7 +945,7 @@ export default function MembersPage() {
                         </div>
                       ))
                     ) : (
-                      <div className="text-center py-10 text-slate-500 dark:text-zinc-400 text-xs">
+                      <div className="text-center py-10 text-[var(--sc-text-muted)] text-xs">
                         No tracks found matching your search.
                       </div>
                     )
@@ -992,22 +957,22 @@ export default function MembersPage() {
                           setSelectedMusic(pl);
                           setModalStep('configure-request');
                         }}
-                        className="flex items-center justify-between p-3 rounded-2xl bg-gray-50 hover:bg-orange-50 dark:bg-white/[0.03] dark:hover:bg-white/[0.08] border border-gray-200/60 hover:border-orange-300 dark:border-white/5 dark:hover:border-[#FF5500]/40 transition-all cursor-pointer group"
+                        className="flex items-center justify-between p-3 rounded-[var(--sc-radius-card)] bg-[var(--sc-subtle)] hover:bg-orange-50 hover:bg-[var(--sc-subtle)] border border-[var(--sc-border)] hover:border-orange-300 dark:hover:border-[#FF5500]/40 transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer group"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <img
                             src={pl.artwork_url || '/default_img/no_img.jpg'}
                             alt={pl.title}
-                            className="w-12 h-12 rounded-xl object-cover border border-gray-200 dark:border-white/10 shrink-0"
+                            className="w-12 h-12 rounded-xl object-cover border border-[var(--sc-border)] shrink-0"
                             onError={(e) => {
                               (e.currentTarget as HTMLImageElement).src = '/default_img/no_img.jpg';
                             }}
                           />
                           <div className="min-w-0">
-                            <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-[#FF5500] transition-colors">
+                            <p className="text-xs sm:text-sm font-bold text-[var(--sc-text)] truncate group-hover:text-[#FF5500] transition-colors">
                               {pl.title}
                             </p>
-                            <span className="text-[10px] text-slate-500 dark:text-zinc-400 font-mono">
+                            <span className="text-[10px] text-[var(--sc-text-muted)] font-mono">
                               {pl.track_count || 1} tracks • Playlist
                             </span>
                           </div>
@@ -1020,7 +985,7 @@ export default function MembersPage() {
                       </div>
                     ))
                   ) : (
-                    <div className="text-center py-10 text-slate-500 dark:text-zinc-400 text-xs">
+                    <div className="text-center py-10 text-[var(--sc-text-muted)] text-xs">
                       No playlists found matching your search.
                     </div>
                   )}
@@ -1032,18 +997,18 @@ export default function MembersPage() {
             {modalStep === 'configure-request' && selectedMusic && (
               <div className="p-6 flex-1 overflow-y-auto space-y-4">
                 {/* Target & Selected Music Summary */}
-                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/5">
+                <div className="flex items-center justify-between p-3.5 rounded-[var(--sc-radius-card)] bg-[var(--sc-subtle)] border border-[var(--sc-border)]">
                   <div className="flex items-center gap-3 min-w-0">
                     <img
                       src={selectedMusic.artwork_url || '/default_img/no_img.jpg'}
                       alt={selectedMusic.title}
-                      className="w-12 h-12 rounded-xl object-cover border border-gray-200 dark:border-white/10 shrink-0"
+                      className="w-12 h-12 rounded-xl object-cover border border-[var(--sc-border)] shrink-0"
                     />
                     <div className="min-w-0">
                       <span className="text-[10px] font-mono uppercase text-[#FF5500] font-bold">
                         Selected {musicTab === 'playlists' ? 'Playlist' : 'Track'}
                       </span>
-                      <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+                      <p className="text-xs sm:text-sm font-bold text-[var(--sc-text)] truncate">
                         {selectedMusic.title}
                       </p>
                     </div>
@@ -1061,10 +1026,10 @@ export default function MembersPage() {
                 {/* Personal Message */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
-                    <label className="text-xs font-bold text-slate-700 dark:text-zinc-300">
+                    <label className="text-xs font-bold text-[var(--sc-text-secondary)]">
                       Personal Message (Optional)
                     </label>
-                    <span className="text-[10px] font-mono text-slate-400 dark:text-zinc-500">
+                    <span className="text-[10px] font-mono text-[var(--sc-text-muted)]">
                       {description.length} / 200
                     </span>
                   </div>
@@ -1074,25 +1039,25 @@ export default function MembersPage() {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Introduce your track, share the genre vibe, and explain why their audience would love it..."
-                    className="w-full rounded-2xl border border-gray-300 dark:border-white/10 bg-white dark:bg-[#181818] p-3 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#FF5500] transition-colors"
+                    className="sc-input w-full rounded-[var(--sc-radius-card)] border border-[var(--sc-border)] bg-[var(--sc-raised)] p-3 text-xs sm:text-sm text-[var(--sc-text)] focus:outline-none focus:border-[#FF5500] transition-colors"
                   />
                 </div>
 
                 {/* Comment Plus & Like Plus (From Laravel) */}
                 <div className="space-y-2.5">
-                  <label className="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/5 cursor-pointer">
+                  <label className="flex items-center justify-between p-3 rounded-xl bg-[var(--sc-subtle)] border border-[var(--sc-border)] cursor-pointer">
                     <div className="flex items-center gap-3">
                       <input
                         type="checkbox"
                         checked={commentable}
                         onChange={(e) => setCommentable(e.target.checked)}
-                        className="w-4 h-4 accent-[#FF5500] rounded"
+                        className="sc-input w-4 h-4 accent-[#FF5500] rounded"
                       />
                       <div>
-                        <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                        <span className="text-xs font-bold text-[var(--sc-text)] block">
                           Comment Plus
                         </span>
-                        <span className="text-[10px] text-slate-500 dark:text-zinc-400">
+                        <span className="text-[10px] text-[var(--sc-text-muted)]">
                           Incentivize artist to leave a comment on SoundCloud
                         </span>
                       </div>
@@ -1100,19 +1065,19 @@ export default function MembersPage() {
                     <span className="text-xs font-mono font-bold text-[#FF5500]">+2 credits</span>
                   </label>
 
-                  <label className="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/5 cursor-pointer">
+                  <label className="flex items-center justify-between p-3 rounded-xl bg-[var(--sc-subtle)] border border-[var(--sc-border)] cursor-pointer">
                     <div className="flex items-center gap-3">
                       <input
                         type="checkbox"
                         checked={likeable}
                         onChange={(e) => setLikeable(e.target.checked)}
-                        className="w-4 h-4 accent-[#FF5500] rounded"
+                        className="sc-input w-4 h-4 accent-[#FF5500] rounded"
                       />
                       <div>
-                        <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                        <span className="text-xs font-bold text-[var(--sc-text)] block">
                           Like Plus
                         </span>
-                        <span className="text-[10px] text-slate-500 dark:text-zinc-400">
+                        <span className="text-[10px] text-[var(--sc-text-muted)]">
                           Incentivize artist to like track on SoundCloud
                         </span>
                       </div>
@@ -1120,34 +1085,34 @@ export default function MembersPage() {
                     <span className="text-xs font-mono font-bold text-[#FF5500]">+2 credits</span>
                   </label>
 
-                  <label className="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/5 cursor-pointer">
+                  <label className="flex items-center justify-between p-3 rounded-xl bg-[var(--sc-subtle)] border border-[var(--sc-border)] cursor-pointer">
                     <div className="flex items-center gap-3">
                       <input
                         type="checkbox"
                         checked={following}
                         onChange={(e) => setFollowing(e.target.checked)}
-                        className="w-4 h-4 accent-[#FF5500] rounded"
+                        className="sc-input w-4 h-4 accent-[#FF5500] rounded"
                       />
                       <div>
-                        <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                        <span className="text-xs font-bold text-[var(--sc-text)] block">
                           Follow Artist
                         </span>
-                        <span className="text-[10px] text-slate-500 dark:text-zinc-400">
+                        <span className="text-[10px] text-[var(--sc-text-muted)]">
                           Follow {selectedTargetMember.name} on SoundCloud
                         </span>
                       </div>
                     </div>
-                    <span className="text-xs font-mono font-bold text-slate-400 dark:text-zinc-500">Free</span>
+                    <span className="text-xs font-mono font-bold text-[var(--sc-text-muted)]">Free</span>
                   </label>
                 </div>
 
                 {/* Total Cost Breakdown Strip */}
-                <div className="p-3.5 rounded-2xl bg-[#FF5500]/10 border border-[#FF5500]/20 flex items-center justify-between">
+                <div className="p-3.5 rounded-[var(--sc-radius-card)] bg-[#FF5500]/10 border border-[#FF5500]/20 flex items-center justify-between">
                   <div>
-                    <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                    <span className="text-xs font-bold text-[var(--sc-text)] block">
                       Total Cost: <span className="text-[#FF5500] font-black">{currentTotalCost} Credits</span>
                     </span>
-                    <span className="text-[10px] text-slate-500 dark:text-zinc-400">
+                    <span className="text-[10px] text-[var(--sc-text-muted)]">
                       Your Available Balance: {userCredits} credits
                     </span>
                   </div>
@@ -1160,11 +1125,11 @@ export default function MembersPage() {
             )}
 
             {/* Modal Footer */}
-            <div className="p-5 border-t border-gray-200 dark:border-white/10 flex items-center justify-end gap-3 bg-gray-50/50 dark:bg-white/[0.02]">
+            <div className="p-5 border-t border-[var(--sc-border)] flex items-center justify-end gap-3 bg-[var(--sc-subtle)]">
               <button
                 type="button"
                 onClick={closeModal}
-                className="px-5 py-2.5 rounded-full text-xs font-bold text-slate-600 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-full text-xs font-bold text-[var(--sc-text-muted)] hover:bg-[var(--sc-subtle)] transition-colors cursor-pointer"
               >
                 Cancel
               </button>
@@ -1183,7 +1148,7 @@ export default function MembersPage() {
                   type="button"
                   disabled={sendDirectRequestMutation.isPending}
                   onClick={() => sendDirectRequestMutation.mutate()}
-                  className="sc-pill-orange px-6 py-2.5 text-xs font-bold uppercase tracking-wider flex items-center gap-2 disabled:opacity-40 cursor-pointer shadow-lg shadow-[#FF5500]/25 hover:scale-[1.02] active:scale-95 transition-all"
+                  className="sc-pill-orange px-6 py-2.5 text-xs font-bold uppercase tracking-wider flex items-center gap-2 disabled:opacity-40 cursor-pointer shadow-lg shadow-[#FF5500]/25 hover:scale-[1.02] active:scale-95 transition-[background-color,border-color,color,box-shadow,transform,opacity]"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>
@@ -1203,26 +1168,26 @@ export default function MembersPage() {
       {/* ========================================================= */}
       {showLowCreditModal && (
         <div className="fixed inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
-          <div className="w-full max-w-md bg-white dark:bg-[#141414] border border-gray-200 dark:border-white/15 rounded-3xl shadow-2xl p-6 text-center">
+          <div className="w-full max-w-md bg-[var(--sc-subtle)] border border-[var(--sc-border)] rounded-[var(--sc-radius-panel)] shadow-2xl p-6 text-center">
             <div className="w-16 h-16 rounded-full bg-red-100 dark:bg-red-950/40 border border-red-200 dark:border-red-900/40 text-red-500 mx-auto mb-4 flex items-center justify-center">
               <Wallet className="w-8 h-8" />
             </div>
 
-            <h3 className="sc-display text-xl font-black text-slate-900 dark:text-white tracking-wider mb-2">
+            <h3 className="sc-display text-xl font-black text-[var(--sc-text)] tracking-wider mb-2">
               LOW CREDIT WARNING
             </h3>
 
-            <p className="text-sm text-slate-600 dark:text-zinc-400 mb-2 leading-relaxed">
+            <p className="text-sm text-[var(--sc-text-muted)] mb-2 leading-relaxed">
               You need a minimum of <strong>50 credits</strong> to send a direct request.
             </p>
-            <p className="text-xs text-slate-500 dark:text-zinc-500 mb-6">
+            <p className="text-xs text-[var(--sc-text-muted)] mb-6">
               Your current balance is <strong>{userCredits} credits</strong>. Please add more credits to your account to proceed with direct requests.
             </p>
 
             <div className="flex flex-col gap-2.5">
               <Link
                 href="/user/billing"
-                className="w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-[#FF5500] hover:bg-[#ff6a1a] text-white shadow-lg shadow-[#FF5500]/25 flex items-center justify-center gap-2 cursor-pointer transition-all"
+                className="w-full py-3 rounded-full text-xs font-bold uppercase tracking-wider bg-[var(--sc-action)] hover:bg-[var(--sc-action-hover)] text-white shadow-lg shadow-[#FF5500]/25 flex items-center justify-center gap-2 cursor-pointer transition-[background-color,border-color,color,box-shadow,transform,opacity]"
               >
                 <span>Buy Credits Now</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1231,7 +1196,7 @@ export default function MembersPage() {
               <button
                 type="button"
                 onClick={() => setShowLowCreditModal(false)}
-                className="w-full py-2.5 rounded-full text-xs font-bold text-slate-600 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+                className="w-full py-2.5 rounded-full text-xs font-bold text-[var(--sc-text-muted)] hover:bg-[var(--sc-subtle)] transition-colors cursor-pointer"
               >
                 Close
               </button>

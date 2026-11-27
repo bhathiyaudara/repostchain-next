@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import { ArtistPageHeader } from '@/components/artist-page-header';
 import Script from 'next/script';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
@@ -299,71 +300,36 @@ export default function RepostRequestsPage() {
   const userRepostPrice = dashData?.user?.repost_price || 1;
 
   return (
-    <div className="sc-dash space-y-6 max-w-7xl mx-auto pb-12">
+    <div className="sc-dash sc-page">
       {/* SoundCloud Widget API Script for 15s play tracking */}
       <Script src="https://w.soundcloud.com/player/api.js" strategy="lazyOnload" />
 
       {/* ========================================================= */}
       {/* 1. EDITORIAL HERO SECTION (MATCHING CAMPAIGNS & DASHBOARD) */}
       {/* ========================================================= */}
-      <div className="relative rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] p-[1px] shadow-2xl">
-        <div className="rounded-[23px] bg-[#121212] p-6 sm:p-8 relative overflow-hidden">
-          {/* Subtle Ambient Radial Glow */}
-          <div
-            className="absolute -top-24 -right-24 w-80 h-80 bg-[#FF5500]/15 rounded-full blur-[100px] pointer-events-none"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div>
-              {/* Official Rounded Badge */}
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 mb-3.5 backdrop-blur-sm">
-                <RepostChainMark className="w-3.5 h-3.5 drop-shadow-[0_0_6px_rgba(255,85,0,0.4)]" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-300">
-                  DIRECT REPOSTS
-                </span>
-                <span className="w-1 h-1 rounded-full bg-white/20" />
-                <span className="text-[10px] font-mono text-[#FF5500] font-bold flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-                  COLLABORATION HUB
-                </span>
-              </div>
-
-              <h1 className="sc-display text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[0.95]">
-                REPOST REQUESTS
-              </h1>
-              <p className="text-zinc-400 text-sm sm:text-base mt-2 max-w-2xl font-normal leading-relaxed">
-                Review incoming track requests from fellow artists, earn credits by reposting music to your SoundCloud profile, or manage your sent requests.
-              </p>
-            </div>
-
-            {/* Quick Action Buttons matching Campaigns and Dashboard */}
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <button
+      <ArtistPageHeader eyebrow="DIRECT REPOSTS" status="COLLABORATION HUB" title={<>REPOST <span>REQUESTS</span></>} description="Review incoming track requests from fellow artists, earn credits by reposting music to your SoundCloud profile, or manage your sent requests.">
+            <button
                 type="button"
                 onClick={() => setShowStats(!showStats)}
-                className="2xl:hidden sc-pill-dark px-5 py-3 text-xs sm:text-sm font-bold border border-white/15 hover:border-white/40 transition-all flex items-center gap-2 cursor-pointer"
+                className="2xl:hidden sc-button sc-button-secondary"
               >
                 <span>{showStats ? 'Hide Stats' : 'Show Stats'}</span>
                 {showStats ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
               </button>
 
-              <Link
+        <Link
                 href="/user/members"
-                className="sc-pill-white px-6 py-3 text-xs sm:text-sm font-bold shadow-xl shadow-white/5 cursor-pointer flex items-center gap-2"
+                className="sc-button sc-button-primary"
               >
                 <Plus className="w-4 h-4 text-[#FF5500]" />
                 <span>Send a new request</span>
               </Link>
-            </div>
-          </div>
-        </div>
-      </div>
+      </ArtistPageHeader>
 
       {/* ========================================================= */}
       {/* 2. UNDERLINE TABS (Light & Dark theme adaptability) */}
       {/* ========================================================= */}
-      <div className="border-b border-gray-200 dark:border-white/[0.1] mb-5">
+      <div className="border-b border-[var(--sc-border)] mb-5">
         <nav className="-mb-px flex space-x-6 sm:space-x-8 overflow-x-auto no-scrollbar">
           <button
             type="button"
@@ -371,10 +337,10 @@ export default function RepostRequestsPage() {
               setActiveMainTab('incoming_request');
               setPage(1);
             }}
-            className={`tab-button pb-3 text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
+            className={`sc-tab pb-3 text-sm sm:text-base font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
               activeMainTab === 'incoming_request'
                 ? 'border-[#FF5500] text-[#FF5500]'
-                : 'border-transparent text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-zinc-700'
+                : 'border-transparent text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] hover:border-[var(--sc-border)]'
             }`}
           >
             <Inbox className="w-4 h-4" />
@@ -390,10 +356,10 @@ export default function RepostRequestsPage() {
               setActiveMainTab('outgoing_request');
               setPage(1);
             }}
-            className={`tab-button pb-3 text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
+            className={`sc-tab pb-3 text-sm sm:text-base font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
               activeMainTab === 'outgoing_request'
                 ? 'border-[#FF5500] text-[#FF5500]'
-                : 'border-transparent text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-zinc-700'
+                : 'border-transparent text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] hover:border-[var(--sc-border)]'
             }`}
           >
             <Send className="w-4 h-4" />
@@ -409,10 +375,10 @@ export default function RepostRequestsPage() {
               setActiveMainTab('previously_reposted');
               setPage(1);
             }}
-            className={`tab-button pb-3 text-sm sm:text-base font-bold transition-all duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
+            className={`sc-tab pb-3 text-sm sm:text-base font-bold transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-200 cursor-pointer border-b-2 flex items-center gap-2 ${
               activeMainTab === 'previously_reposted'
                 ? 'border-[#FF5500] text-[#FF5500]'
-                : 'border-transparent text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-zinc-700'
+                : 'border-transparent text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] hover:border-[var(--sc-border)]'
             }`}
           >
             <History className="w-4 h-4" />
@@ -427,7 +393,7 @@ export default function RepostRequestsPage() {
       {/* Optional Feedback Alert */}
       {toastFeedback && (
         <div
-          className={`p-4 rounded-2xl flex items-center justify-between text-xs sm:text-sm font-semibold transition-all ${
+          className={`p-4 rounded-[var(--sc-radius-card)] flex items-center justify-between text-xs sm:text-sm font-semibold transition-[background-color,border-color,color,box-shadow,transform,opacity] ${
             toastFeedback.type === 'success'
               ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400'
               : 'bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400'
@@ -470,7 +436,7 @@ export default function RepostRequestsPage() {
 
       {/* Quick Tip Editorial Card for Incoming Requests */}
       {activeMainTab === 'incoming_request' && (
-        <div className="relative rounded-2xl bg-white dark:bg-[#121212] border border-gray-200 dark:border-white/[0.08] p-5 sm:p-6 shadow-sm overflow-hidden mb-6">
+        <div className="relative rounded-[var(--sc-radius-card)] bg-[var(--sc-panel)] border border-[var(--sc-border)] p-5 sm:p-6 shadow-sm overflow-hidden mb-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
             <div className="flex items-start gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-[#FF5500]/10 border border-[#FF5500]/20 text-[#FF5500] flex items-center justify-center shrink-0 mt-0.5">
@@ -486,15 +452,15 @@ export default function RepostRequestsPage() {
                     98% Response Rate
                   </span>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-[var(--sc-text-secondary)] max-w-2xl leading-relaxed">
                   Your response rate boosts your rank in the Members directory. Keep artists engaged by accepting or declining incoming requests within 24 hours.
                 </p>
               </div>
             </div>
 
             {/* Accepting Requests Toggle */}
-            <div className="flex items-center justify-between md:justify-end gap-3 pt-3 md:pt-0 border-t md:border-t-0 border-gray-100 dark:border-white/5 shrink-0">
-              <span className="text-xs font-bold text-slate-700 dark:text-zinc-300">
+            <div className="flex items-center justify-between md:justify-end gap-3 pt-3 md:pt-0 border-t md:border-t-0 border-[var(--sc-border)] shrink-0">
+              <span className="text-xs font-bold text-[var(--sc-text-secondary)]">
                 Accepting Requests
               </span>
               <button
@@ -503,7 +469,7 @@ export default function RepostRequestsPage() {
                 aria-checked={acceptingRequests}
                 onClick={() => setAcceptingRequests(!acceptingRequests)}
                 className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors cursor-pointer ${
-                  acceptingRequests ? 'bg-[#10B981]' : 'bg-gray-300 dark:bg-white/20'
+                  acceptingRequests ? 'bg-[#10B981]' : 'bg-[var(--sc-subtle)]'
                 }`}
               >
                 <span
@@ -533,17 +499,17 @@ export default function RepostRequestsPage() {
                   setOpenStatusDropdown(!openStatusDropdown);
                   setOpenGenreDropdown(false);
                 }}
-                className="w-full sm:w-auto px-4 py-2 text-xs sm:text-sm font-semibold rounded-full border border-gray-300 dark:border-white/10 bg-white hover:bg-gray-50 text-slate-700 dark:bg-[#181818] dark:hover:bg-[#202020] dark:text-white flex items-center justify-between gap-2.5 transition-all shadow-sm cursor-pointer"
+                className="w-full sm:w-auto px-4 py-2 text-xs sm:text-sm font-semibold rounded-full border border-[var(--sc-border)] bg-[var(--sc-raised)] hover:bg-[var(--sc-hover)] text-[var(--sc-text)] flex items-center justify-between gap-2.5 transition-[background-color,border-color,color,box-shadow,transform,opacity] shadow-sm cursor-pointer"
               >
-                <span className="text-slate-500 dark:text-zinc-400 truncate">Status /</span>
+                <span className="text-[var(--sc-text-muted)] truncate">Status /</span>
                 <span className="text-[#FF5500] capitalize font-bold">
                   {statusFilter === 'all' ? 'All' : statusFilter}
                 </span>
-                <ChevronDown className="w-4 h-4 text-slate-400 dark:text-zinc-400 shrink-0" />
+                <ChevronDown className="w-4 h-4 text-[var(--sc-text-muted)] shrink-0" />
               </button>
 
               {openStatusDropdown && (
-                <div className="absolute left-0 mt-2 w-48 rounded-xl shadow-xl bg-white dark:bg-[#161616] border border-gray-200 dark:border-white/10 p-1.5 z-50">
+                <div className="absolute left-0 mt-2 w-48 rounded-xl shadow-xl bg-[var(--sc-raised)] border border-[var(--sc-border)] p-1.5 z-50">
                   {(['all', 'pending', 'approved', 'declined', 'cancelled'] as const).map((st) => (
                     <button
                       key={st}
@@ -555,8 +521,8 @@ export default function RepostRequestsPage() {
                       }}
                       className={`w-full text-left px-3 py-2 text-xs font-semibold rounded-lg capitalize flex items-center justify-between transition-colors cursor-pointer ${
                         statusFilter === st
-                          ? 'bg-[#FF5500] text-white font-bold'
-                          : 'text-slate-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-white/[0.08] hover:text-slate-900 dark:hover:text-white'
+                          ? 'bg-[var(--sc-action)] text-white font-bold'
+                          : 'text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)] hover:text-[var(--sc-text)]'
                       }`}
                     >
                       <span>{st === 'all' ? 'All Statuses' : st}</span>
@@ -575,23 +541,23 @@ export default function RepostRequestsPage() {
                   setOpenGenreDropdown(!openGenreDropdown);
                   setOpenStatusDropdown(false);
                 }}
-                className={`w-full sm:w-auto px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center justify-between sm:justify-start gap-2 transition-all shadow-sm cursor-pointer ${
+                className={`w-full sm:w-auto px-4 py-2 rounded-full text-xs sm:text-sm font-semibold flex items-center justify-between sm:justify-start gap-2 transition-[background-color,border-color,color,box-shadow,transform,opacity] shadow-sm cursor-pointer ${
                   selectedGenre !== 'All Genres'
                     ? 'bg-orange-50 dark:bg-[#FF5500]/15 border border-orange-300 dark:border-[#FF5500]/50 text-[#FF5500]'
-                    : 'border border-gray-300 dark:border-white/10 bg-white hover:bg-gray-50 text-slate-700 dark:bg-[#181818] dark:hover:bg-[#202020] dark:text-white'
+                    : 'border border-[var(--sc-border)] bg-[var(--sc-raised)] hover:bg-[var(--sc-hover)] text-[var(--sc-text)]'
                 }`}
               >
                 <Music className="w-4 h-4 text-[#FF5500] shrink-0" />
                 <span className="truncate">
                   {selectedGenre === 'All Genres' ? 'All Genres' : selectedGenre}
                 </span>
-                <ChevronDown className="w-4 h-4 text-slate-400 dark:text-zinc-400 shrink-0" />
+                <ChevronDown className="w-4 h-4 text-[var(--sc-text-muted)] shrink-0" />
               </button>
 
               {openGenreDropdown && (
-                <div className="absolute left-0 sm:left-auto mt-2 w-[calc(100vw-2rem)] sm:w-80 max-w-sm rounded-2xl shadow-2xl bg-white dark:bg-[#161616] border border-gray-200 dark:border-white/10 p-3.5 max-h-96 overflow-y-auto z-50">
-                  <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-gray-200 dark:border-white/[0.08]">
-                    <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400 font-bold">
+                <div className="absolute left-0 sm:left-auto mt-2 w-[calc(100vw-2rem)] sm:w-80 max-w-sm rounded-[var(--sc-radius-card)] shadow-2xl bg-[var(--sc-raised)] border border-[var(--sc-border)] p-3.5 max-h-96 overflow-y-auto z-50">
+                  <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-[var(--sc-border)]">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--sc-text-muted)] font-bold">
                       SELECT GENRE
                     </span>
                     {selectedGenre !== 'All Genres' && (
@@ -620,10 +586,10 @@ export default function RepostRequestsPage() {
                             setOpenGenreDropdown(false);
                             setPage(1);
                           }}
-                          className={`inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                          className={`inline-flex items-center px-3 py-1.5 text-xs font-semibold rounded-lg transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                             isSelected
-                              ? 'bg-[#FF5500] text-white shadow-md shadow-[#FF5500]/30'
-                              : 'bg-gray-100 dark:bg-white/[0.06] text-slate-700 dark:text-zinc-300 hover:bg-gray-200 dark:hover:bg-white/[0.12] border border-gray-200 dark:border-white/5'
+                              ? 'bg-[var(--sc-action)] text-white shadow-md shadow-[#FF5500]/30'
+                              : 'bg-[var(--sc-subtle)] text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)] border border-[var(--sc-border)]'
                           }`}
                         >
                           <span>{g}</span>
@@ -640,8 +606,8 @@ export default function RepostRequestsPage() {
 
             {/* Search tags input (Extends across remaining row to card end point) */}
             <div className="relative flex-1 w-full min-w-0">
-              <div className="relative flex items-center bg-white dark:bg-[#181818] border border-gray-300 dark:border-white/10 focus-within:border-[#FF5500] focus-within:ring-2 focus-within:ring-[#FF5500]/20 rounded-full transition-all shadow-sm">
-                <Search className="w-4 h-4 absolute left-3.5 text-slate-400 dark:text-zinc-400 pointer-events-none" />
+              <div className="relative flex items-center bg-[var(--sc-raised)] border border-[var(--sc-border)] focus-within:border-[#FF5500] focus-within:ring-2 focus-within:ring-[#FF5500]/20 rounded-full transition-[background-color,border-color,color,box-shadow,transform,opacity] shadow-sm">
+                <Search className="w-4 h-4 absolute left-3.5 text-[var(--sc-text-muted)] pointer-events-none" />
                 <input
                   type="text"
                   value={search}
@@ -650,7 +616,7 @@ export default function RepostRequestsPage() {
                     setPage(1);
                   }}
                   placeholder="Search by artist, track title, or tags..."
-                  className="w-full py-2 pl-10 pr-8 text-xs sm:text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-zinc-500 bg-transparent border-0 rounded-full focus:outline-none"
+                  className="sc-input w-full py-2 pl-10 pr-8 text-xs sm:text-sm font-medium text-[var(--sc-text)] placeholder-slate-400 dark:placeholder-zinc-500 bg-transparent border-0 rounded-full focus:outline-none"
                 />
                 {search && (
                   <button
@@ -659,7 +625,7 @@ export default function RepostRequestsPage() {
                       setSearch('');
                       setPage(1);
                     }}
-                    className="absolute right-3 text-slate-400 dark:text-zinc-400 hover:text-slate-800 dark:hover:text-white cursor-pointer"
+                    className="absolute right-3 text-[var(--sc-text-muted)] hover:text-[var(--sc-text)] cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -674,7 +640,7 @@ export default function RepostRequestsPage() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="h-44 rounded-2xl bg-white dark:bg-[#121212] border border-gray-200 dark:border-white/[0.08] animate-pulse shadow-sm"
+                  className="h-44 rounded-[var(--sc-radius-card)] bg-[var(--sc-panel)] border border-[var(--sc-border)] animate-pulse shadow-sm"
                 />
               ))}
             </div>
@@ -699,11 +665,11 @@ export default function RepostRequestsPage() {
               return (
                 <div
                   key={req.id}
-                  className="campaign-card relative rounded-2xl bg-white dark:bg-[#121212] border border-gray-200 dark:border-white/[0.08] hover:border-gray-300 dark:hover:border-white/20 transition-all shadow-sm hover:shadow-md"
+                  className="campaign-card relative rounded-[var(--sc-radius-card)] bg-[var(--sc-panel)] border border-[var(--sc-border)] hover:border-[var(--sc-border)] transition-[background-color,border-color,color,box-shadow,transform,opacity] shadow-sm hover:shadow-md"
                 >
-                  <div className="rounded-[15px] overflow-hidden flex flex-col lg:flex-row relative">
+                  <div className="rounded-[var(--sc-radius-card-inner)] overflow-hidden flex flex-col lg:flex-row relative">
                     {/* Left Column: Authentic SoundCloud Player (Height 166px) */}
-                    <div className="w-full lg:w-1/2 bg-gray-50 dark:bg-black relative flex flex-col justify-center min-h-[166px] lg:h-[166px] border-b lg:border-b-0 lg:border-r border-gray-200 dark:border-white/[0.08]">
+                    <div className="w-full lg:w-1/2 bg-[var(--sc-subtle)] dark:bg-black relative flex flex-col justify-center min-h-[166px] lg:h-[166px] border-b lg:border-b-0 lg:border-r border-[var(--sc-border)]">
                       <SoundCloudPlayer
                         track={req.music}
                         height={166}
@@ -729,31 +695,31 @@ export default function RepostRequestsPage() {
                       {/* Floating Status Badges */}
                       <div className="absolute top-2.5 left-2.5 flex items-center gap-2 pointer-events-none z-10">
                         {isPending && (
-                          <div className="bg-amber-500/90 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-md flex items-center gap-1 backdrop-blur-sm">
-                            <Clock className="w-3 h-3 fill-white" />
+                          <div className="bg-amber-500/90 text-[var(--sc-text)] text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-md flex items-center gap-1 backdrop-blur-sm">
+                            <Clock className="w-3 h-3 fill-[var(--sc-text)]" />
                             <span>PENDING</span>
                           </div>
                         )}
                         {isApproved && (
                           <div className="bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-md flex items-center gap-1">
-                            <CheckCircle2 className="w-3 h-3 fill-white" />
+                            <CheckCircle2 className="w-3 h-3 fill-[var(--sc-text)]" />
                             <span>APPROVED</span>
                           </div>
                         )}
                         {isDeclined && (
-                          <div className="bg-rose-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-md flex items-center gap-1">
+                          <div className="bg-rose-600 text-[var(--sc-text)] text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-md flex items-center gap-1">
                             <Ban className="w-3 h-3" />
                             <span>DECLINED</span>
                           </div>
                         )}
                         {isCancelled && (
-                          <div className="bg-slate-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-md flex items-center gap-1">
+                          <div className="bg-[var(--sc-hover)] text-[var(--sc-text)] text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-md flex items-center gap-1">
                             <Ban className="w-3 h-3" />
                             <span>CANCELLED</span>
                           </div>
                         )}
                         {isExpired && (
-                          <div className="bg-gray-600 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-md flex items-center gap-1">
+                          <div className="bg-[var(--sc-hover)] text-[var(--sc-text)] text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-md flex items-center gap-1">
                             <Clock className="w-3 h-3" />
                             <span>EXPIRED</span>
                           </div>
@@ -783,12 +749,12 @@ export default function RepostRequestsPage() {
                               }
                               className="flex items-center gap-1 cursor-pointer group/name"
                             >
-                              <span className="text-slate-900 dark:text-white group-hover/name:text-[#FF5500] font-bold text-sm sm:text-base truncate transition-colors">
+                              <span className="text-[var(--sc-text)] group-hover/name:text-[#FF5500] font-bold text-sm sm:text-base truncate transition-colors">
                                 {displayUser?.name ||
                                   req.music?.author_username ||
                                   'SoundCloud Artist'}
                               </span>
-                              <ChevronDown className="w-4 h-4 text-slate-400 dark:text-zinc-400 group-hover/name:text-[#FF5500] transition-colors shrink-0" />
+                              <ChevronDown className="w-4 h-4 text-[var(--sc-text-muted)] group-hover/name:text-[#FF5500] transition-colors shrink-0" />
                             </div>
 
                             <button
@@ -801,34 +767,34 @@ export default function RepostRequestsPage() {
                                 className={`w-3.5 h-3.5 ${
                                   isStarred
                                     ? 'text-amber-400 fill-amber-400 drop-shadow-[0_0_6px_rgba(251,191,36,0.6)]'
-                                    : 'text-gray-400 dark:text-zinc-500 hover:text-slate-600 dark:hover:text-zinc-300'
+                                    : 'text-[var(--sc-text-muted)] hover:text-[var(--sc-text-secondary)]'
                                 }`}
                               />
-                              <span className="text-[10px] font-mono text-gray-500 dark:text-zinc-500 uppercase font-bold">
+                              <span className="text-[10px] font-mono text-[var(--sc-text-muted)] uppercase font-bold">
                                 {activeMainTab === 'outgoing_request' ? 'TARGETED ARTIST' : 'REQUESTER'}
                               </span>
                             </button>
 
                             {/* Dropdown Menu */}
                             {isArtistMenuOpen && (
-                              <div className="absolute left-0 mt-2 w-56 rounded-xl shadow-2xl bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-white/10 p-1.5 z-40">
+                              <div className="absolute left-0 mt-2 w-56 rounded-xl shadow-2xl bg-[var(--sc-raised)] border border-[var(--sc-border)] p-1.5 z-40">
                                 {displayUser?.soundcloud_permalink_url && (
                                   <a
                                     href={displayUser.soundcloud_permalink_url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-white/[0.08] rounded-lg transition-colors"
+                                    className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)] rounded-lg transition-colors"
                                   >
                                     <span>Visit SoundCloud Profile</span>
-                                    <ExternalLink className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-400" />
+                                    <ExternalLink className="w-3.5 h-3.5 text-[var(--sc-text-muted)]" />
                                   </a>
                                 )}
                                 <Link
                                   href="/user/members"
-                                  className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-slate-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-white/[0.08] rounded-lg transition-colors"
+                                  className="flex items-center justify-between px-3 py-2 text-xs font-semibold text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)] rounded-lg transition-colors"
                                 >
                                   <span>View RepostChain Profile</span>
-                                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-400" />
+                                  <ExternalLink className="w-3.5 h-3.5 text-[var(--sc-text-muted)]" />
                                 </Link>
                               </div>
                             )}
@@ -839,11 +805,11 @@ export default function RepostRequestsPage() {
                         <div className="flex flex-col items-end shrink-0">
                           <div className="flex items-center gap-1.5 text-[#FF5500]">
                             <CreditCoinIcon className="w-5 h-3.5 shrink-0 text-[#FF5500]" />
-                            <span className="text-xl sm:text-2xl font-black font-mono text-slate-900 dark:text-white">
+                            <span className="text-xl sm:text-2xl font-black font-mono text-[var(--sc-text)]">
                               {req.credits_spent ?? 1}
                             </span>
                           </div>
-                          <span className="text-[10px] uppercase font-bold tracking-wider text-slate-500 dark:text-zinc-400 mt-0.5">
+                          <span className="text-[10px] uppercase font-bold tracking-wider text-[var(--sc-text-muted)] mt-0.5">
                             {activeMainTab === 'outgoing_request' ? 'OFFERED' : 'CREDITS'}
                           </span>
                         </div>
@@ -851,11 +817,11 @@ export default function RepostRequestsPage() {
 
                       {/* Middle Line: Note or Created Date */}
                       {req.description ? (
-                        <p className="text-xs text-slate-600 dark:text-zinc-300 italic line-clamp-1 bg-gray-50 dark:bg-white/[0.04] px-2.5 py-1 rounded-lg border border-gray-100 dark:border-white/5">
+                        <p className="text-xs text-[var(--sc-text-secondary)] italic line-clamp-1 bg-[var(--sc-subtle)] px-2.5 py-1 rounded-lg border border-[var(--sc-border)]">
                           &ldquo;{req.description}&rdquo;
                         </p>
                       ) : (
-                        <div className="text-[11px] font-mono text-slate-400 dark:text-zinc-500 flex items-center gap-1.5">
+                        <div className="text-[11px] font-mono text-[var(--sc-text-muted)] flex items-center gap-1.5">
                           <Clock className="w-3 h-3 text-[#FF5500]" />
                           <span>
                             {req.created_at
@@ -871,7 +837,7 @@ export default function RepostRequestsPage() {
 
                       {/* Bottom Line: Genre Badge + Dynamic Action Buttons */}
                       <div className="flex items-center justify-between gap-3 pt-1">
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-gray-100 dark:bg-white/[0.06] border border-gray-200 dark:border-white/10 text-slate-700 dark:text-zinc-300 truncate max-w-[150px] sm:max-w-none">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-[var(--sc-text-secondary)] truncate max-w-[150px] sm:max-w-none">
                           <Music className="w-3 h-3 text-[#FF5500] shrink-0" />
                           <span className="truncate">{req.music?.genre || 'All Genres'}</span>
                         </span>
@@ -893,7 +859,7 @@ export default function RepostRequestsPage() {
                                         action: 'decline',
                                       })
                                     }
-                                    className="px-3.5 py-2 rounded-full text-xs font-bold text-slate-600 dark:text-zinc-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 border border-gray-300 dark:border-white/10 transition-all cursor-pointer"
+                                    className="px-3.5 py-2 rounded-full text-xs font-bold text-[var(--sc-text-muted)] hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 border border-[var(--sc-border)] transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer"
                                   >
                                     Decline
                                   </button>
@@ -902,10 +868,10 @@ export default function RepostRequestsPage() {
                                   <div className="relative">
                                     {/* Countdown Tooltip */}
                                     {!isEligible && playSec > 0 && (
-                                      <div className="absolute -top-10 right-0 bg-slate-900 text-white text-xs font-medium px-3 py-1.5 rounded-lg shadow-lg whitespace-nowrap z-30 pointer-events-none">
+                                      <div className="absolute -top-10 right-0 bg-[var(--sc-hover)] text-[var(--sc-text)] text-xs font-medium px-3 py-1.5 rounded-lg shadow-lg whitespace-nowrap z-30 pointer-events-none">
                                         <span>{Math.max(0, Math.ceil(15 - playSec))}s remaining</span>
                                         <div className="absolute top-full right-4 -mt-px">
-                                          <div className="border-4 border-transparent border-t-slate-900" />
+                                          <div className="border-4 border-transparent border-t-[var(--sc-hover)]" />
                                         </div>
                                       </div>
                                     )}
@@ -933,16 +899,16 @@ export default function RepostRequestsPage() {
                                           action: 'confirm',
                                         })
                                       }
-                                      className={`repost-button relative overflow-hidden flex items-center justify-center gap-2 py-2 px-5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                                      className={`repost-button relative overflow-hidden flex items-center justify-center gap-2 py-2 px-5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-wider transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-200 cursor-pointer ${
                                         isEligible
-                                          ? 'bg-[#FF5500] hover:bg-[#ff6a1a] text-white shadow-lg shadow-[#FF5500]/30 hover:scale-[1.02] active:scale-95'
-                                          : 'bg-gray-200 dark:bg-white/[0.08] text-slate-500 dark:text-zinc-400 border border-gray-300 dark:border-white/10 !cursor-not-allowed'
+                                          ? 'bg-[var(--sc-action)] hover:bg-[var(--sc-action-hover)] text-white shadow-lg shadow-[#FF5500]/30 hover:scale-[1.02] active:scale-95'
+                                          : 'bg-[var(--sc-subtle)] text-[var(--sc-text-muted)] border border-[var(--sc-border)] !cursor-not-allowed'
                                       }`}
                                     >
                                       {/* Animated fill background inside button */}
                                       {!isEligible && playSec > 0 && (
                                         <div
-                                          className="absolute inset-0 bg-gradient-to-r from-[#FF5500] to-[#FF7730] transition-all duration-300 ease-out z-0 pointer-events-none opacity-90 rounded-full"
+                                          className="absolute inset-0 bg-gradient-to-r from-[#FF5500] to-[#FF7730] transition-[background-color,border-color,color,box-shadow,transform,opacity] duration-300 ease-out z-0 pointer-events-none opacity-90 rounded-full"
                                           style={{ width: `${playPct}%` }}
                                         />
                                       )}
@@ -955,14 +921,14 @@ export default function RepostRequestsPage() {
                                             <CreditCoinIcon
                                               className={`w-5 h-3.5 ${
                                                 isEligible || playSec > 0
-                                                  ? 'text-white'
-                                                  : 'text-slate-500 dark:text-zinc-400'
+                                                  ? 'text-[var(--sc-text)]'
+                                                  : 'text-[var(--sc-text-muted)]'
                                               }`}
                                             />
                                             <span
                                               className={
                                                 isEligible || playSec > 0
-                                                  ? 'text-white font-bold'
+                                                  ? 'text-[var(--sc-text)] font-bold'
                                                   : ''
                                               }
                                             >
@@ -980,7 +946,7 @@ export default function RepostRequestsPage() {
                                   <span>Reposted</span>
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-white/[0.06] text-slate-500 dark:text-zinc-400">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--sc-subtle)] text-[var(--sc-text-muted)]">
                                   Declined
                                 </span>
                               )}
@@ -1000,7 +966,7 @@ export default function RepostRequestsPage() {
                                       action: 'cancel',
                                     })
                                   }
-                                  className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-zinc-300 hover:bg-gray-100 dark:hover:bg-white/[0.08] border border-gray-300 dark:border-white/10 transition-all cursor-pointer"
+                                  className="px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)] border border-[var(--sc-border)] transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer"
                                 >
                                   {actionMutation.isPending ? 'Cancelling...' : 'Cancel Request'}
                                 </button>
@@ -1010,7 +976,7 @@ export default function RepostRequestsPage() {
                                   <span>Accepted</span>
                                 </span>
                               ) : isCancelled ? (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-white/[0.06] text-slate-500 dark:text-zinc-400">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--sc-subtle)] text-[var(--sc-text-muted)]">
                                   Cancelled
                                 </span>
                               ) : (
@@ -1036,13 +1002,13 @@ export default function RepostRequestsPage() {
               );
             })
           ) : (
-            <div className="text-center py-16 px-4 rounded-3xl bg-white dark:bg-[#121212] border border-gray-200 dark:border-white/[0.08] shadow-sm">
+            <div className="text-center py-16 px-4 rounded-[var(--sc-radius-panel)] bg-[var(--sc-panel)] border border-[var(--sc-border)] shadow-sm">
               <div className="p-8">
-                <Music className="w-12 h-12 text-gray-400 dark:text-zinc-600 mx-auto mb-3" />
-                <h3 className="sc-display text-xl font-black text-slate-900 dark:text-white tracking-wide">
+                <Music className="w-12 h-12 text-[var(--sc-text-muted)] mx-auto mb-3" />
+                <h3 className="sc-display text-xl font-black text-[var(--sc-text)] tracking-wide">
                   NO REPOST REQUESTS FOUND
                 </h3>
-                <p className="text-slate-600 dark:text-zinc-400 text-sm mt-1 max-w-md mx-auto leading-relaxed">
+                <p className="text-[var(--sc-text-muted)] text-sm mt-1 max-w-md mx-auto leading-relaxed">
                   {activeMainTab === 'incoming_request'
                     ? "You don't have any incoming requests matching your selected filters. Explore the Members directory to connect with creators!"
                     : activeMainTab === 'outgoing_request'
@@ -1059,14 +1025,14 @@ export default function RepostRequestsPage() {
                         setStatusFilter('all');
                         setPage(1);
                       }}
-                      className="px-6 py-2.5 text-xs font-bold rounded-full border border-gray-300 dark:border-white/15 bg-gray-100 hover:bg-gray-200 text-slate-700 dark:bg-white/[0.08] dark:hover:bg-white/[0.12] dark:text-white cursor-pointer shadow-sm transition-all"
+                      className="px-6 py-2.5 text-xs font-bold rounded-full border border-[var(--sc-border)] bg-[var(--sc-subtle)] hover:bg-[var(--sc-subtle)] text-[var(--sc-text)] cursor-pointer shadow-sm transition-[background-color,border-color,color,box-shadow,transform,opacity]"
                     >
                       Reset All Filters
                     </button>
                   )}
                   <Link
                     href="/user/members"
-                    className="sc-pill-orange px-6 py-2.5 text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#FF5500]/25 hover:scale-[1.02] active:scale-95 transition-all"
+                    className="sc-pill-orange px-6 py-2.5 text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#FF5500]/25 hover:scale-[1.02] active:scale-95 transition-[background-color,border-color,color,box-shadow,transform,opacity]"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Send a new request</span>
@@ -1078,13 +1044,13 @@ export default function RepostRequestsPage() {
 
           {/* Editorial Pagination */}
           {totalPages > 1 && (
-            <div className="flex flex-col sm:flex-row items-center justify-between border-t border-gray-200 dark:border-white/[0.08] mt-6 pt-4 gap-3">
-              <div className="text-xs font-mono text-slate-500 dark:text-zinc-400">
-                SHOWING <span className="font-bold text-slate-900 dark:text-white">{(page - 1) * perPage + 1}</span> TO{' '}
-                <span className="font-bold text-slate-900 dark:text-white">
+            <div className="flex flex-col sm:flex-row items-center justify-between border-t border-[var(--sc-border)] mt-6 pt-4 gap-3">
+              <div className="text-xs font-mono text-[var(--sc-text-muted)]">
+                SHOWING <span className="font-bold text-[var(--sc-text)]">{(page - 1) * perPage + 1}</span> TO{' '}
+                <span className="font-bold text-[var(--sc-text)]">
                   {Math.min(page * perPage, filteredRequests.length)}
                 </span>{' '}
-                OF <span className="font-bold text-slate-900 dark:text-white">{filteredRequests.length}</span> REQUESTS
+                OF <span className="font-bold text-[var(--sc-text)]">{filteredRequests.length}</span> REQUESTS
               </div>
 
               <div className="flex items-center gap-1.5">
@@ -1092,7 +1058,7 @@ export default function RepostRequestsPage() {
                   type="button"
                   disabled={page <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full bg-white dark:bg-white/[0.06] border border-gray-300 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:bg-gray-50 dark:hover:bg-white/[0.12] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1 transition-all shadow-sm"
+                  className="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1 transition-[background-color,border-color,color,box-shadow,transform,opacity] shadow-sm"
                 >
                   <ChevronLeft className="w-3.5 h-3.5" />
                   <span>Previous</span>
@@ -1105,15 +1071,15 @@ export default function RepostRequestsPage() {
                     return (
                       <span key={p} className="flex items-center">
                         {prev && p - prev > 1 && (
-                          <span className="px-2 text-xs font-mono text-gray-400 dark:text-zinc-500">...</span>
+                          <span className="px-2 text-xs font-mono text-[var(--sc-text-muted)]">...</span>
                         )}
                         <button
                           type="button"
                           onClick={() => setPage(p)}
-                          className={`w-8 h-8 text-xs font-mono font-bold rounded-full transition-all cursor-pointer ${
+                          className={`w-8 h-8 text-xs font-mono font-bold rounded-full transition-[background-color,border-color,color,box-shadow,transform,opacity] cursor-pointer ${
                             page === p
-                              ? 'bg-[#FF5500] text-white shadow-md shadow-[#FF5500]/30'
-                              : 'bg-white dark:bg-white/[0.06] border border-gray-300 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:bg-gray-50 dark:hover:bg-white/[0.12]'
+                              ? 'bg-[var(--sc-action)] text-white shadow-md shadow-[#FF5500]/30'
+                              : 'bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)]'
                           }`}
                         >
                           {p}
@@ -1126,7 +1092,7 @@ export default function RepostRequestsPage() {
                   type="button"
                   disabled={page >= totalPages}
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-                  className="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full bg-white dark:bg-white/[0.06] border border-gray-300 dark:border-white/10 text-slate-700 dark:text-zinc-300 hover:bg-gray-50 dark:hover:bg-white/[0.12] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1 transition-all shadow-sm"
+                  className="px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-full bg-[var(--sc-subtle)] border border-[var(--sc-border)] text-[var(--sc-text-secondary)] hover:bg-[var(--sc-subtle)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer flex items-center gap-1 transition-[background-color,border-color,color,box-shadow,transform,opacity] shadow-sm"
                 >
                   <span>Next</span>
                   <ChevronRight className="w-3.5 h-3.5" />
