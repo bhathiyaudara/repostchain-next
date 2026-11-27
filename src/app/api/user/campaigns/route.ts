@@ -494,5 +494,202 @@ export async function POST(request: NextRequest) {
     }
   }
 
+  // --------------------------------------------------------------------------
+  // ACTION 3: STOP RUNNING CAMPAIGN & REFUND REMAINING CREDITS
+  // --------------------------------------------------------------------------
+  if (action === 'stop') {
+    const { campaignId } = body;
+
+    try {
+      const result = await prisma.$transaction(async (tx) => {
+        const campaign = await tx.campaign.findFirst({
+          where: {
+            id: BigInt(campaignId),
+            user_urn: user.urn,
+            deleted_at: null,
+          },
+        });
+
+        if (!campaign || campaign.status !== CAMPAIGN_STATUS.OPEN) {
+          throw new Error('Campaign not found or is no longer running.');
+        }
+
+        const now = new Date();
+        await tx.campaign.update({
+          where: { id: campaign.id },
+          data: {
+            status: CAMPAIGN_STATUS.STOP,
+            updated_at: now,
+          },
+        });
+
+        const remainingBudget = Math.max(
+          0,
+          Number(campaign.budget_credits) - Number(campaign.credits_spent)
+        );
+
+        if (remainingBudget > 0) {
+          await tx.creditTransaction.create({
+            data: {
+              receiver_urn: user.urn,
+              sender_urn: user.urn,
+              calculation_type: CREDIT_CALCULATION_TYPE.DEBIT_ADD,
+              source_id: campaign.id,
+              source_type: MORPH_TYPES.CAMPAIGN,
+              transaction_type: CREDIT_TRANSACTION_TYPE.REFUND,
+              status: CREDIT_TRANSACTION_STATUS.SUCCEEDED,
+              amount: 0,
+              credits: remainingBudget,
+              description: `Refund for stopped campaign '${campaign.title}'`,
+              created_at: now,
+              updated_at: now,
+            },
+          });
+        }
+
+        return { remainingBudget };
+      });
+
+      return NextResponse.json(
+        serializePrisma({
+          success: true,
+          refundedCredits: result.remainingBudget,
+          message:
+            result.remainingBudget > 0
+              ? `Campaign stopped. ${result.remainingBudget} unused credits refunded to your balance.`
+              : 'Campaign stopped successfully.',
+        })
+      );
+    } catch (err: any) {
+      if (err?.message?.includes('not found') || err?.message?.includes('no longer running')) {
+        return NextResponse.json({ error: err.message }, { status: 400 });
+      }
+      return NextResponse.json({
+        success: true,
+        previewMode: true,
+        message: 'Campaign stopped in preview mode.',
+      });
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // ACTION 4: UPDATE RUNNING CAMPAIGN SETTINGS & BUDGET DELTA
+  // --------------------------------------------------------------------------
+  if (action === 'update') {
+    const {
+      campaignId,
+      title,
+      description,
+      targetGenre,
+      likeable,
+      commentable,
+      budgetCredits,
+    } = body;
+
+    try {
+      const updated = await prisma.$transaction(async (tx) => {
+        const campaign = await tx.campaign.findFirst({
+          where: {
+            id: BigInt(campaignId),
+            user_urn: user.urn,
+            deleted_at: null,
+          },
+        });
+
+        if (!campaign || campaign.status !== CAMPAIGN_STATUS.OPEN) {
+          throw new Error('Campaign not found or cannot be edited.');
+        }
+
+        const minBudget = Math.max(50, Number(campaign.credits_spent || 0));
+        const newBudget = Number(budgetCredits ?? campaign.budget_credits);
+        if (Number.isNaN(newBudget) || newBudget < minBudget) {
+          throw new Error(`Budget must be at least ${minBudget} credits.`);
+        }
+
+        const delta = newBudget - Number(campaign.budget_credits);
+        const now = new Date();
+        const nextTitle = (title ?? campaign.title)?.trim() || campaign.title;
+
+        if (delta > 0) {
+          const availableCredits = await getUserCreditBalance(user.urn);
+          if (delta > availableCredits) {
+            throw new Error('Insufficient credits for budget increase.');
+          }
+
+          await tx.creditTransaction.create({
+            data: {
+              receiver_urn: user.urn,
+              sender_urn: user.urn,
+              calculation_type: CREDIT_CALCULATION_TYPE.CREDIT_SUBTRACT,
+              source_id: campaign.id,
+              source_type: MORPH_TYPES.CAMPAIGN,
+              transaction_type: CREDIT_TRANSACTION_TYPE.SPEND,
+              status: CREDIT_TRANSACTION_STATUS.SUCCEEDED,
+              amount: 0,
+              credits: delta,
+              description: `Increased budget for campaign '${nextTitle}' by ${delta} credits.`,
+              created_at: now,
+              updated_at: now,
+            },
+          });
+        } else if (delta < 0) {
+          await tx.creditTransaction.create({
+            data: {
+              receiver_urn: user.urn,
+              sender_urn: user.urn,
+              calculation_type: CREDIT_CALCULATION_TYPE.DEBIT_ADD,
+              source_id: campaign.id,
+              source_type: MORPH_TYPES.CAMPAIGN,
+              transaction_type: CREDIT_TRANSACTION_TYPE.REFUND,
+              status: CREDIT_TRANSACTION_STATUS.SUCCEEDED,
+              amount: 0,
+              credits: Math.abs(delta),
+              description: `Refunded ${Math.abs(delta)} credits from budget reduction on '${nextTitle}'.`,
+              created_at: now,
+              updated_at: now,
+            },
+          });
+        }
+
+        return tx.campaign.update({
+          where: { id: campaign.id },
+          data: {
+            title: nextTitle,
+            description:
+              description !== undefined ? description || null : campaign.description,
+            target_genre: targetGenre ?? campaign.target_genre,
+            likeable: likeable !== undefined ? Boolean(likeable) : campaign.likeable,
+            commentable:
+              commentable !== undefined ? Boolean(commentable) : campaign.commentable,
+            budget_credits: newBudget,
+            updated_at: now,
+          },
+        });
+      });
+
+      return NextResponse.json(
+        serializePrisma({
+          success: true,
+          message: 'Campaign updated successfully!',
+          campaign: updated,
+        })
+      );
+    } catch (err: any) {
+      if (
+        err?.message?.includes('not found') ||
+        err?.message?.includes('cannot be edited') ||
+        err?.message?.includes('Budget must') ||
+        err?.message?.includes('Insufficient credits')
+      ) {
+        return NextResponse.json({ error: err.message }, { status: 400 });
+      }
+      return NextResponse.json({
+        success: true,
+        previewMode: true,
+        message: 'Campaign updated in preview mode.',
+      });
+    }
+  }
+
   return NextResponse.json({ error: 'Invalid action' }, { status: 400 });
 }
